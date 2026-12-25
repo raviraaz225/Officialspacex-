@@ -6,50 +6,52 @@
 <title>SpaceX Mini App</title>
 <style>
   :root {
-    --glass: rgba(255, 255, 255, 0.78);
+    --glass: rgba(255, 255, 255, 0.8);
     --glass-strong: rgba(255, 255, 255, 0.95);
     --border: rgba(255, 255, 255, 0.96);
-    --line: rgba(148, 163, 184, 0.28);
+    --line: rgba(148, 163, 184, 0.25);
     --text: #0f172a;
-    --muted: #475569;
+    --muted: #64748b;
     --blue: #2563eb;
     --green: #16a34a;
     --red: #dc2626;
     --gold-btn: linear-gradient(180deg, #fbbf24, #d97706);
-    --shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+    --shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
   body {
-    min-height: 100vh; color: var(--text); padding-bottom: 96px; overflow-x: hidden;
+    min-height: 100vh; color: var(--text); padding-bottom: 98px; overflow-x: hidden;
     background:
-      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.95), transparent 42%),
-      radial-gradient(circle at 85% 24%, rgba(196, 181, 253, 0.45), transparent 45%),
-      radial-gradient(circle at 20% 78%, rgba(125, 211, 252, 0.55), transparent 48%),
-      linear-gradient(165deg, #dceeff 0%, #eef5ff 42%, #e0e7ff 75%, #cfe8ff 100%);
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.96), transparent 42%),
+      radial-gradient(circle at 85% 24%, rgba(196, 181, 253, 0.42), transparent 45%),
+      radial-gradient(circle at 20% 78%, rgba(125, 211, 252, 0.5), transparent 48%),
+      linear-gradient(165deg, #dceeff 0%, #eef5ff 45%, #e2e8f0 100%);
   }
-  .top-wrap { position: sticky; top: 10px; z-index: 60; padding: 0 12px; }
-  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  /* Spaced Top Header */
+  .top-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 16px; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .header-pill {
-    flex: 1; height: 48px; padding: 5px 12px 5px 6px; border-radius: 999px;
+    flex: 1; height: 50px; padding: 5px 14px 5px 6px; border-radius: 999px;
     background: var(--glass); backdrop-filter: blur(16px); border: 1.5px solid var(--border);
-    box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .header-left { display: flex; align-items: center; gap: 8px; }
+  .header-left { display: flex; align-items: center; gap: 10px; }
   .back-circle {
     width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
-    background: rgba(255,255,255,0.88); color: #0f172a; font-size: 16px; font-weight: 800;
+    background: rgba(255,255,255,0.9); color: #0f172a; font-size: 16px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .brand-logo { font-size: 15px; font-weight: 900; color: #0f172a; }
   .brand-logo span { color: var(--blue); }
   .dots-btn {
-    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
     background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
     color: #0f172a; font-size: 17px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .menu-popover {
-    display: none; position: absolute; top: 56px; right: 12px; width: 185px;
+    display: none; position: absolute; top: 60px; right: 16px; width: 185px;
     background: var(--glass-strong); border: 1px solid var(--border); border-radius: 16px;
     box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16); padding: 6px; z-index: 90;
   }
@@ -57,10 +59,13 @@
   .menu-item { width: 100%; background: none; border: none; text-align: left; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; }
   .menu-item.danger { color: var(--red); }
 
-  /* Coins Outside Box */
-  .balance-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; padding: 10px 12px 6px; }
+  /* Spaced Coins Row Outside Box */
+  .balance-row {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px;
+    padding: 20px 16px 14px;
+  }
   .bal-pill {
-    height: 42px; padding: 0 12px; border-radius: 999px;
+    height: 44px; padding: 0 14px; border-radius: 999px;
     background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
@@ -68,90 +73,73 @@
   .coin-ico { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fef08a, #eab308); display: flex; align-items: center; justify-content: center; font-size: 13px; }
   .plus-btn { width: 24px; height: 24px; border-radius: 50%; border: none; background: linear-gradient(135deg, #60a5fa, #2563eb); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
 
-  .page { display: none; padding: 4px 12px 12px; }
+  .page { display: none; padding: 8px 16px 16px; }
   .page.active { display: block; }
 
-  /* Reference-Style Center Stage */
-  .stage-wrap { position: relative; overflow: hidden; width: 100%; padding: 14px 0 12px; }
+  /* Clean, Calm Center Stage */
+  .stage-wrap { position: relative; overflow: hidden; width: 100%; padding: 16px 0 18px; }
   .stage-pointer {
-    position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
-    width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent;
-    border-top: 12px solid #f59e0b; z-index: 12; pointer-events: none;
+    position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent;
+    border-top: 11px solid #f59e0b; z-index: 12; pointer-events: none;
   }
-  .stage-track { display: flex; gap: 14px; width: max-content; will-change: transform; align-items: center; }
+  .stage-track { display: flex; gap: 16px; width: max-content; will-change: transform; align-items: center; }
   .stage-item {
-    width: 142px; height: 142px; flex-shrink: 0; border-radius: 26px;
+    width: 146px; height: 146px; flex-shrink: 0; border-radius: 26px;
     background: var(--glass); border: 2px solid var(--border); box-shadow: var(--shadow);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    transition: transform 0.22s, border-color 0.22s;
   }
   .stage-item.highlight {
-    transform: scale(1.08);
+    transform: scale(1.06);
     border-color: #f59e0b;
     background: rgba(255, 251, 235, 0.98);
-    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 14px 26px rgba(245, 158, 11, 0.35);
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
   }
-  .stage-emoji { font-size: 66px; line-height: 1; }
-  .stage-label { font-size: 11px; font-weight: 800; color: #334155; }
+  .stage-emoji { font-size: 68px; line-height: 1; }
+  .stage-label { font-size: 12px; font-weight: 800; color: #334155; }
 
-  /* Big Pill CTA */
   .unwrap-btn {
     width: 100%; height: 56px; border: none; border-radius: 999px;
     background: var(--gold-btn); color: #0f172a; font-size: 19px; font-weight: 900;
-    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.32);
+    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.28);
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    cursor: pointer; margin-top: 6px; transition: transform 0.1s;
+    cursor: pointer; margin-top: 10px;
   }
-  .unwrap-btn:active { transform: scale(0.98); }
   .unwrap-btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
-  /* Boost Box + Dual Currency Toggle Row */
   .controls-row {
-    display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 10px;
-    margin-top: 12px; align-items: center;
+    display: grid; grid-template-columns: 1.4fr 0.95fr; gap: 12px;
+    margin-top: 16px; align-items: center;
   }
   .boost-pill {
-    height: 46px; padding: 0 14px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.65); border: 1.5px solid var(--border);
-    box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    height: 46px; padding: 0 16px; border-radius: 999px;
+    background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     font-size: 13px; font-weight: 800; cursor: pointer;
   }
-  .boost-count {
-    background: rgba(15, 23, 42, 0.12); padding: 2px 8px; border-radius: 999px; font-size: 12px;
-  }
+  .boost-count { background: rgba(15, 23, 42, 0.1); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
   .switch-pill {
     height: 46px; padding: 4px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.65); border: 1.5px solid var(--border);
-    box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; cursor: pointer;
+    background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; cursor: pointer;
   }
-  .switch-side {
-    border-radius: 999px; display: flex; align-items: center; justify-content: center;
-    font-size: 17px; font-weight: 900; color: #475569; transition: all 0.2s;
-  }
-  .switch-side.on-coin { background: #fbbf24; color: #0f172a; box-shadow: 0 3px 8px rgba(245,158,11,0.35); }
-  .switch-side.on-star { background: #f59e0b; color: #fff; box-shadow: 0 3px 8px rgba(245,158,11,0.4); }
+  .switch-side { border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; color: #475569; }
+  .switch-side.on-coin { background: #fbbf24; color: #0f172a; }
+  .switch-side.on-star { background: #f59e0b; color: #fff; }
 
-  .drop-meta {
-    text-align: center; font-size: 12px; font-weight: 700; color: #334155;
-    margin-top: 10px;
-  }
-
-  /* Luck Meter */
   .luck-card {
-    margin-top: 14px; padding: 12px 14px; border-radius: 20px;
+    margin-top: 20px; padding: 14px 16px; border-radius: 22px;
     background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
   }
   .luck-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .luck-text { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-  .more-luck-btn {
-    border: none; border-radius: 999px; padding: 8px 14px;
-    background: var(--green); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
-  }
-  .luck-bar { height: 8px; border-radius: 999px; background: rgba(148,163,184,0.28); overflow: hidden; margin-top: 10px; }
+  .more-luck-btn { border: none; border-radius: 999px; padding: 8px 14px; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .luck-bar { height: 8px; border-radius: 999px; background: rgba(148,163,184,0.25); overflow: hidden; margin-top: 10px; }
   .luck-fill { height: 100%; width: 35%; background: linear-gradient(90deg, #22c55e, #16a34a); border-radius: 999px; transition: width 0.3s; }
 
   .claim-bar {
-    display: none; margin-top: 10px; padding: 10px 14px; border-radius: 16px;
+    display: none; margin-top: 12px; padding: 12px 14px; border-radius: 18px;
     background: rgba(255, 251, 235, 0.96); border: 2px solid #f59e0b;
     align-items: center; justify-content: space-between; gap: 10px;
   }
@@ -177,12 +165,12 @@
   .task-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--line); }
   .task-item:last-child { border-bottom: none; }
   .muted { color: var(--muted); font-size: 12px; }
-  .bottom-wrap { position: fixed; bottom: 10px; left: 12px; right: 12px; z-index: 70; }
-  .bottom-nav { background: var(--glass-strong); border: 1.5px solid var(--border); border-radius: 26px; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.16); display: flex; justify-content: space-around; padding: 6px 4px; }
+  .bottom-wrap { position: fixed; bottom: 12px; left: 16px; right: 16px; z-index: 70; }
+  .bottom-nav { background: var(--glass-strong); border: 1.5px solid var(--border); border-radius: 26px; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14); display: flex; justify-content: space-around; padding: 6px 4px; }
   .nav-item { background: none; border: none; color: #475569; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; padding: 6px 4px; border-radius: 18px; cursor: pointer; }
   .nav-item span { font-size: 20px; }
   .nav-item.active { background: linear-gradient(180deg, #60a5fa, #2563eb); color: #fff; }
-  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; display: none; }
+  #toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; display: none; }
 </style>
 </head>
 <body>
@@ -224,7 +212,7 @@
   </div>
 
   <div class="claim-bar" id="claim-bar">
-    <div><div style="font-size:13px;font-weight:900;" id="claim-title">Item Highlighted!</div><div class="muted">Tap Claim &amp; resume slide</div></div>
+    <div><div style="font-size:13px;font-weight:900;" id="claim-title">Highlighted!</div><div class="muted">Tap Claim to resume</div></div>
     <button class="btn btn-green btn-sm" type="button" onclick="claimWonItem()">Claim</button>
   </div>
 
@@ -235,7 +223,7 @@
 
   <div class="controls-row">
     <button class="boost-pill" type="button" onclick="useBoostBox()">
-      <span>🎁 Daily Boost Box</span>
+      <span>Boost Box</span>
       <span class="boost-count" id="boost-count">1 ⌄</span>
     </button>
     <div class="switch-pill" onclick="toggleMode()">
@@ -243,8 +231,6 @@
       <div class="switch-side" id="side-star" onclick="event.stopPropagation(); setMode('star')">★</div>
     </div>
   </div>
-
-  <div class="drop-meta" id="drop-timer">Coins sold out · next drop in 02:51:54</div>
 
   <div class="luck-card">
     <div class="luck-top">
@@ -283,7 +269,7 @@
 </div>
 
 <div id="page-tasks" class="page">
-  <div class="glass-card"><button class="btn btn-green" style="width:100%;" onclick="inviteFriend()">📤 Share Invite Link (+Luck)</button></div>
+  <div class="glass-card"><button class="btn btn-green" style="width:100%;" onclick="inviteFriend()">📤 Share Invite Link</button></div>
   <div class="glass-card"><div id="task-list"></div></div>
 </div>
 <div id="page-market" class="page"><div class="rewards-grid" id="market-rewards"></div></div>
@@ -316,16 +302,15 @@
   ];
   const COST = { coin: 500, star: 7 };
 
-  let state = JSON.parse(localStorage.getItem('spacex_ui_v4')) || {
+  let state = JSON.parse(localStorage.getItem('spacex_ui_v5')) || {
     coins: 12450, stars: 2340, owned: [], doneTasks: [],
     mode: 'coin', reverseSlide: false, boosts: 1, luckOpens: 18
   };
   let navHistory = ['home'];
-  let trackX = 0, speed = 0.65, spinning = false, waitingClaim = false, wonItem = null;
-  let dropSec = 2 * 3600 + 51 * 60 + 54;
+  let trackX = 0, speed = 0.6, spinning = false, waitingClaim = false, wonItem = null;
 
   function save() {
-    localStorage.setItem('spacex_ui_v4', JSON.stringify(state));
+    localStorage.setItem('spacex_ui_v5', JSON.stringify(state));
     document.getElementById('coins').textContent = state.coins.toLocaleString();
     document.getElementById('stars').textContent = state.stars.toLocaleString();
     document.getElementById('boost-count').textContent = `${state.boosts} ⌄`;
@@ -381,8 +366,7 @@
     if (state.mode === 'star' && state.stars < cost) return showToast('Not enough stars!');
     if (state.mode === 'coin') state.coins -= cost; else state.stars -= cost;
     state.luckOpens = state.luckOpens <= 1 ? 18 : state.luckOpens - 1;
-    clearStageHighlight();
-    document.getElementById('claim-bar').classList.remove('show');
+    clearStageHighlight(); document.getElementById('claim-bar').classList.remove('show');
     spinning = true; speed = 17; save();
     const timer = setInterval(() => {
       speed *= 0.90;
@@ -407,9 +391,8 @@
   }
   function claimWonItem() {
     if (!wonItem) return;
-    state.owned.push(wonItem);
-    showToast(`Claimed ${wonItem.name}!`);
-    wonItem = null; waitingClaim = false; speed = 0.65;
+    state.owned.push(wonItem); showToast(`Claimed ${wonItem.name}!`);
+    wonItem = null; waitingClaim = false; speed = 0.6;
     clearStageHighlight(); document.getElementById('claim-bar').classList.remove('show'); save();
   }
   function useBoostBox() {
@@ -479,18 +462,11 @@
     else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); showToast('Link copied!'); }
   }
   function resetProgress() {
-    localStorage.removeItem('spacex_ui_v4');
+    localStorage.removeItem('spacex_ui_v5');
     state = { coins: 12450, stars: 2340, owned: [], doneTasks: [], mode: 'coin', reverseSlide: false, boosts: 1, luckOpens: 18 };
-    waitingClaim = false; spinning = false; speed = 0.65; clearStageHighlight();
+    waitingClaim = false; spinning = false; speed = 0.6; clearStageHighlight();
     document.getElementById('claim-bar').classList.remove('show'); save(); renderTasks(); showToast('Reset done');
   }
-  setInterval(() => {
-    dropSec = dropSec > 0 ? dropSec - 1 : 3 * 3600;
-    const h = String(Math.floor(dropSec / 3600)).padStart(2, '0');
-    const m = String(Math.floor((dropSec % 3600) / 60)).padStart(2, '0');
-    const s = String(dropSec % 60).padStart(2, '0');
-    document.getElementById('drop-timer').textContent = `Coins sold out · next drop in ${h}:${m}:${s}`;
-  }, 1000);
   renderStageAndMarket(); renderTasks(); save(); animateStage();
 </script>
 </body>
