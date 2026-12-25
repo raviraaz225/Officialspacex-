@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SpaceX Mines</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0c101a;
+      --card: #151c2c;
+      --tile: #1f2940;
+      --tile-hover: #293654;
+      --safe: #16a34a;
+      --mine: #dc2626;
+      --text: #f3f6fc;
+      --muted: #9aa7c2;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+    .app {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .title { font-weight: 700; font-size: 18px; }
+    .badge {
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(56,189,248,0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      background: var(--tile);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat .k { font-size: 11px; color: var(--muted); }
+    .stat .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    select, button {
+      border: 0;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    select {
+      background: var(--tile);
+      color: var(--text);
+      padding: 10px 12px;
+      flex: 1;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #061018;
+      padding: 10px 14px;
+      flex: 1.4;
+    }
+    .btn-cash {
+      background: var(--safe);
+      color: #fff;
+      padding: 10px 14px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .btn-cash:disabled { opacity: 0.45; cursor: not-allowed; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .tile {
+      aspect-ratio: 1 / 1;
+      background: var(--tile);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      user-select: none;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .tile:active { transform: scale(0.95); }
+    .tile:hover:not(.open) { background: var(--tile-hover); }
+    .tile.safe { background: rgba(22,163,74,0.22); border: 1px solid rgba(22,163,74,0.6); }
+    .tile.mine { background: rgba(220,38,38,0.28); border: 1px solid rgba(220,38,38,0.75); }
+    .msg {
+      margin-top: 10px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="title">SpaceX Mines</div>
+      <div class="badge" id="userBadge">@Officialspacexbot</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Multiplier</div><div class="v" id="mult">1.00x</div></div>
+      <div class="stat"><div class="k">Safe Picks</div><div class="v" id="picks">0</div></div>
+      <div class="stat"><div class="k">Best</div><div class="v" id="best">0</div></div>
+    </div>
+
+    <div class="controls">
+      <select id="mineCount" aria-label="Mines count">
+        <option value="3">3 Mines</option>
+        <option value="5" selected>5 Mines</option>
+        <option value="8">8 Mines</option>
+        <option value="12">12 Mines</option>
+      </select>
+      <button class="btn-primary" id="newGameBtn">New Round</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <button class="btn-cash" id="cashOutBtn" disabled>Cash Out (Save Score)</button>
+    <div class="msg" id="msg">Safe tiles tap karo, mine se bacho!</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.first_name) {
+        document.getElementById("userBadge").textContent = "Hi, " + u.first_name;
+      }
+    }
+
+    const SIZE = 25;
+    let mines = new Set();
+    let revealed = new Set();
+    let gameOver = false;
+    let totalMines = 5;
+    let bestScore = Number(localStorage.getItem("spacex_mines_best") || 0);
+
+    const gridEl = document.getElementById("grid");
+    const multEl = document.getElementById("mult");
+    const picksEl = document.getElementById("picks");
+    const bestEl = document.getElementById("best");
+    const msgEl = document.getElementById("msg");
+    const cashOutBtn = document.getElementById("cashOutBtn");
+    const mineSelect = document.getElementById("mineCount");
+
+    bestEl.textContent = bestScore;
+
+    function calcMultiplier(safeCount, mineCount) {
+      if (safeCount === 0) return 1.0;
+      let mult = 1;
+      for (let i = 0; i < safeCount; i++) {
+        mult *= (SIZE - i) / (SIZE - mineCount - i);
+      }
+      return Number((mult * 0.96).toFixed(2));
+    }
+
+    function startRound() {
+      totalMines = Number(mineSelect.value);
+      mines = new Set();
+      revealed = new Set();
+      gameOver = false;
+
+      while (mines.size < totalMines) {
+        mines.add(Math.floor(Math.random() * SIZE));
+      }
+
+      gridEl.innerHTML = "";
+      for (let i = 0; i < SIZE; i++) {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.dataset.idx = i;
+        tile.addEventListener("click", () => onTileClick(i, tile));
+        gridEl.appendChild(tile);
+      }
+
+      updateHud();
+      cashOutBtn.disabled = true;
+      msgEl.textContent = `Round shuru (${totalMines} mines).`;
+    }
+
+    function onTileClick(idx, tile) {
+      if (gameOver || revealed.has(idx)) return;
+      revealed.add(idx);
+      tile.classList.add("open");
+
+      if (mines.has(idx)) {
+        gameOver = true;
+        tile.classList.add("mine");
+        tile.textContent = "💣";
+        revealAllMines(idx);
+        cashOutBtn.disabled = true;
+        msgEl.textContent = "Boom! Mine hit ho gaya. New Round dabao.";
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("error");
+        return;
+      }
+
+      tile.classList.add("safe");
+      tile.textContent = "💎";
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+
+      const safeCount = revealed.size;
+      updateHud();
+      cashOutBtn.disabled = false;
+
+      if (safeCount === SIZE - totalMines) {
+        finishCashOut(true);
+      }
+    }
+
+    function revealAllMines(hitIdx) {
+      const tiles = gridEl.children;
+      mines.forEach((m) => {
+        if (m !== hitIdx) {
+          tiles[m].classList.add("open", "mine");
+          tiles[m].textContent = "💣";
+        }
+      });
+    }
+
+    function updateHud() {
+      const safeCount = revealed.size;
+      const mult = calcMultiplier(safeCount, totalMines);
+      picksEl.textContent = safeCount;
+      multEl.textContent = mult.toFixed(2) + "x";
+    }
+
+    function finishCashOut(clearedBoard = false) {
+      if (gameOver || revealed.size === 0) return;
+      gameOver = true;
+      cashOutBtn.disabled = true;
+
+      const mult = calcMultiplier(revealed.size, totalMines);
+      const score = Math.round(revealed.size * mult * 10);
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("spacex_mines_best", String(bestScore));
+        bestEl.textContent = bestScore;
+      }
+
+      revealAllMines(-1);
+      msgEl.textContent = clearedBoard
+        ? `Board clear! Score: ${score} (${mult}x)`
+        : `Cash Out! Score: ${score} (${mult}x)`;
+
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+    }
+
+    document.getElementById("newGameBtn").addEventListener("click", startRound);
+    cashOutBtn.addEventListener("click", () => finishCashOut(false));
+    mineSelect.addEventListener("change", startRound);
+
+    startRound();
+  </script>
+</body>
+</html>
