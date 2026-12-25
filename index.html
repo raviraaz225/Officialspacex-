@@ -19,17 +19,45 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
   body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; overflow-x: hidden; }
+
+  /* Header Bar: Back Circle + SpaceX + Balance + 3-Dot Circle */
   .top-header {
     position: sticky; top: 10px; z-index: 50;
-    margin: 10px 12px 14px; padding: 10px 14px;
-    background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+    margin: 10px 12px 14px; padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
     border: 1px solid var(--card-border); border-radius: 999px;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
   }
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
-  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .balance-pill { background: #fffbeb; border: 1px solid #fde68a; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--gold); }
+  .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .icon-circle {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    background: #f1f5f9; border: 1px solid var(--card-border);
+    color: var(--text); font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.1s, background 0.15s;
+  }
+  .icon-circle:active { transform: scale(0.93); background: #e2e8f0; }
+  .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 16px; letter-spacing: -0.2px; white-space: nowrap; }
+  .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 8px; position: relative; }
+  .balance-pill { background: #fffbeb; border: 1px solid #fde68a; padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+  /* 3-Dot Dropdown Menu */
+  .menu-popover {
+    display: none; position: absolute; top: 46px; right: 0; width: 185px;
+    background: #ffffff; border: 1px solid var(--card-border); border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); padding: 6px; z-index: 80;
+  }
+  .menu-popover.open { display: block; }
+  .menu-item {
+    width: 100%; background: none; border: none; text-align: left;
+    padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 8px;
+  }
+  .menu-item:hover { background: #f1f5f9; }
+  .menu-item.danger { color: var(--red); }
+
   .page { display: none; padding: 0 14px; }
   .page.active { display: block; }
   .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); }
@@ -68,16 +96,27 @@
     border-top: 1px solid var(--card-border);
     display: flex; justify-content: space-around; padding: 8px 6px 12px;
   }
-  .nav-item { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+  .nav-item { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; cursor: pointer; }
   .nav-item span { font-size: 20px; }
   .nav-item.active { color: var(--accent); }
-  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; z-index: 100; display: none; }
+  #toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; z-index: 100; display: none; }
 </style>
 </head>
 <body>
 <div class="top-header">
-  <div class="brand"><div class="brand-dot"></div>SpaceX Mini</div>
-  <div class="balance-pill">🪙 <span id="balance">1000</span></div>
+  <div class="header-left">
+    <button class="icon-circle" type="button" aria-label="Back" onclick="handleBack()">←</button>
+    <div class="brand"><div class="brand-dot"></div>SpaceX</div>
+  </div>
+  <div class="header-right">
+    <div class="balance-pill">🪙 <span id="balance">1000</span></div>
+    <button class="icon-circle" type="button" aria-label="More options" onclick="toggleMenu(event)">⋮</button>
+    <div class="menu-popover" id="menu-popover">
+      <button class="menu-item" type="button" onclick="inviteFriend(); closeMenu();">📤 Share App</button>
+      <button class="menu-item" type="button" onclick="location.reload();">🔄 Reload</button>
+      <button class="menu-item danger" type="button" onclick="resetProgress(); closeMenu();">🗑️ Reset Data</button>
+    </div>
+  </div>
 </div>
 <div id="toast"></div>
 
@@ -140,15 +179,16 @@
 </div>
 
 <div class="bottom-nav">
-  <button class="nav-item active" onclick="switchPage('home', this)"><span>🏠</span>Home</button>
-  <button class="nav-item" onclick="switchPage('games', this)"><span>🎮</span>Games</button>
-  <button class="nav-item" onclick="switchPage('tasks', this)"><span>📋</span>Tasks</button>
-  <button class="nav-item" onclick="switchPage('market', this)"><span>🛍️</span>Market</button>
-  <button class="nav-item" onclick="switchPage('profile', this)"><span>👤</span>Profile</button>
+  <button class="nav-item active" data-page="home" onclick="switchPage('home', this)"><span>🏠</span>Home</button>
+  <button class="nav-item" data-page="games" onclick="switchPage('games', this)"><span>🎮</span>Games</button>
+  <button class="nav-item" data-page="tasks" onclick="switchPage('tasks', this)"><span>📋</span>Tasks</button>
+  <button class="nav-item" data-page="market" onclick="switchPage('market', this)"><span>🛍️</span>Market</button>
+  <button class="nav-item" data-page="profile" onclick="switchPage('profile', this)"><span>👤</span>Profile</button>
 </div>
 
 <script>
   let state = JSON.parse(localStorage.getItem('spacex_mini_v1')) || { balance: 1000, gifts: [], doneTasks: [] };
+  let navHistory = ['home'];
   const TASKS = [
     { id: 't1', title: 'Follow on Instagram', reward: 300, url: 'https://instagram.com' },
     { id: 't2', title: 'Subscribe on YouTube', reward: 500, url: 'https://youtube.com' },
@@ -160,6 +200,7 @@
     { id: 'g3', name: 'Alien Pet', icon: '👽', price: 2500 },
     { id: 'g4', name: 'Golden Crown', icon: '👑', price: 5000 }
   ];
+
   function save() {
     localStorage.setItem('spacex_mini_v1', JSON.stringify(state));
     document.getElementById('balance').textContent = state.balance;
@@ -171,11 +212,37 @@
     t.textContent = msg; t.style.display = 'block';
     clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2000);
   }
-  function switchPage(pageId, btn) {
+  function toggleMenu(e) {
+    e.stopPropagation();
+    document.getElementById('menu-popover').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('menu-popover').classList.remove('open');
+  }
+  document.addEventListener('click', closeMenu);
+
+  function switchPage(pageId, btn, pushHist = true) {
+    closeMenu();
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + pageId).classList.add('active');
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === pageId));
+    if (pushHist && navHistory[navHistory.length - 1] !== pageId) navHistory.push(pageId);
+  }
+  function handleBack() {
+    closeMenu();
+    if (navHistory.length > 1) {
+      navHistory.pop();
+      const prev = navHistory[navHistory.length - 1];
+      switchPage(prev, null, false);
+    } else if (history.length > 1) {
+      history.back();
+    } else {
+      showToast('Already on Home');
+    }
+  }
+  function resetProgress() {
+    state = { balance: 1000, gifts: [], doneTasks: [] };
+    save(); renderTasks(); showToast('Progress reset');
   }
   function tapCoin() { state.balance += 1; save(); }
   function switchGame(g) {
