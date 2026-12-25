@@ -3,165 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SpaceX Mini App</title>
+<title>SpaceX  App</title>
 <style>
   :root {
-    --glass: rgba(255, 255, 255, 0.88);
-    --glass-strong: rgba(255, 255, 255, 0.96);
-    --border: rgba(255, 255, 255, 0.98);
-    --line: rgba(148, 163, 184, 0.24);
+    --bg-top: #e8f1ff;
+    --bg-mid: #f7f9ff;
+    --bg-bot: #eef2ff;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-card: rgba(255, 255, 255, 0.96);
+    --border: rgba(203, 213, 225, 0.75);
+    --line: rgba(148, 163, 184, 0.25);
     --text: #0f172a;
     --muted: #64748b;
     --blue: #2563eb;
+    --blue-dark: #1d4ed8;
     --green: #16a34a;
     --red: #dc2626;
-    --gold-btn: linear-gradient(180deg, #fbbf24, #d97706);
-    --shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
+    --gold: #f59e0b;
+    --gold-btn: linear-gradient(180deg, #fcd34d, #f59e0b 65%, #d97706);
+    --shadow-sm: 0 6px 16px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 12px 26px rgba(37, 99, 235, 0.12);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
   body {
-    min-height: 100vh; color: var(--text); padding-bottom: 98px; overflow-x: hidden;
+    min-height: 100vh; color: var(--text); padding-bottom: 104px; overflow-x: hidden;
     background:
-      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.96), transparent 44%),
-      radial-gradient(circle at 85% 24%, rgba(196, 181, 153, 0.22), transparent 45%),
-      radial-gradient(circle at 82% 18%, rgba(196, 181, 253, 0.42), transparent 46%),
-      radial-gradient(circle at 20% 78%, rgba(125, 211, 252, 0.48), transparent 50%),
-      linear-gradient(165deg, #e3f0ff 0%, #f3f6ff 48%, #e6ecff 100%);
+      radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.98), transparent 40%),
+      radial-gradient(circle at 90% 18%, rgba(191, 219, 254, 0.65), transparent 45%),
+      radial-gradient(circle at 20% 85%, rgba(221, 214, 254, 0.5), transparent 48%),
+      linear-gradient(170deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
   }
 
-  /* Header Bar */
+  /* Slim Spaced Header */
   .top-wrap { position: sticky; top: 12px; z-index: 60; padding: 0 14px; }
   .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .header-pill {
-    flex: 1; height: 54px; padding: 0 18px; border-radius: 999px;
+    flex: 1; height: 50px; padding: 0 16px; border-radius: 999px;
     background: var(--glass); backdrop-filter: blur(16px); border: 1.5px solid var(--border);
-    box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px;
+    box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 12px;
   }
   .back-btn {
-    background: none; border: none; color: #0f172a; font-size: 20px; font-weight: 700;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+    background: #f1f5f9; color: var(--text); font-size: 17px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.4px; color: #0f172a; }
+  .brand-title { font-size: 16px; font-weight: 900; letter-spacing: 0.4px; color: var(--text); }
   .dots-btn {
-    width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
-    background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
-    color: #0f172a; font-size: 18px; font-weight: 900; cursor: pointer;
+    width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
+    background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+    color: var(--text); font-size: 18px; font-weight: 900; cursor: pointer;
   }
   .menu-popover {
-    display: none; position: absolute; top: 64px; right: 14px; width: 190px;
-    background: var(--glass-strong); border: 1px solid var(--border); border-radius: 16px;
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16); padding: 6px; z-index: 90;
+    display: none; position: absolute; top: 60px; right: 14px; width: 192px;
+    background: var(--glass-card); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: var(--shadow-md); padding: 6px; z-index: 90;
   }
   .menu-popover.open { display: block; }
   .menu-item { width: 100%; background: none; border: none; text-align: left; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; }
+  .menu-item:hover { background: #f1f5f9; }
   .menu-item.danger { color: var(--red); }
 
-  /* Two Pills Outside Box */
-  .balance-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 14px 8px; }
+  /* Coins & Stars Pills (Tight, Crisp, Distinct) */
+  .balance-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 14px 16px; }
   .bal-pill {
-    height: 52px; padding: 0 10px 0 12px; border-radius: 999px;
-    background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    height: 50px; padding: 0 10px 0 12px; border-radius: 999px;
+    background: var(--glass-card); border: 1.5px solid #dbeafe; box-shadow: var(--shadow-sm);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .bal-left { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; }
-  .coin-ico { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fef08a, #eab308); display: flex; align-items: center; justify-content: center; font-size: 13px; color: #92400e; font-weight: 900; }
-  .star-ico { color: #f59e0b; font-size: 21px; line-height: 1; }
+  .bal-pill.star-pill { border-color: #fef08a; background: linear-gradient(180deg, #fffef7, #ffffff); }
+  .bal-left { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
+  .coin-ico {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fef08a, #eab308);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; color: #78350f; font-weight: 900;
+  }
+  .star-ico { color: var(--gold); font-size: 20px; line-height: 1; }
   .plus-btn {
-    width: 30px; height: 30px; border-radius: 50%; border: none;
-    background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff;
-    font-weight: 800; font-size: 18px; cursor: pointer; flex-shrink: 0;
+    width: 32px; height: 32px; border-radius: 50%; border: none;
+    background: linear-gradient(180deg, #3b82f6, var(--blue-dark)); color: #fff;
+    font-weight: 800; font-size: 19px; cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
   }
-
-  /* Username Center Line */
-  .user-handle-line {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 20px 14px 14px; font-size: 26px; font-weight: 900; color: #0f172a;
-    text-shadow: 0 2px 10px rgba(255,255,255,0.9); cursor: pointer;
-  }
-  .handle-badge {
-    width: 30px; height: 30px; border-radius: 50%; border: 2px solid #334155;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900;
-  }
+  .plus-btn:active { transform: scale(0.94); }
 
   .page { display: none; padding: 4px 0 12px; }
   .page.active { display: block; }
 
-  /* Sliding Reward Strip */
-  .stage-wrap { position: relative; overflow: hidden; width: 100%; padding: 8px 0 14px; }
+  /* Reward Strip with Depth */
+  .stage-wrap { position: relative; overflow: hidden; width: 100%; padding: 6px 0 16px; }
   .stage-track { display: flex; gap: 14px; width: max-content; will-change: transform; padding-left: 14px; }
   .stage-item {
-    width: 196px; height: 206px; flex-shrink: 0; border-radius: 24px;
-    background: var(--glass-strong); border: 2px solid var(--border); box-shadow: var(--shadow);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-    padding: 14px; transition: transform 0.22s, border-color 0.22s;
+    width: 192px; height: 202px; flex-shrink: 0; border-radius: 24px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border: 2px solid #e2e8f0; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px; transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
   }
   .stage-item.highlight {
-    transform: scale(1.04); border-color: #f59e0b;
-    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 14px 26px rgba(245, 158, 11, 0.25);
+    transform: scale(1.04); border-color: var(--gold);
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.24), var(--shadow-md);
   }
-  .stage-emoji { font-size: 92px; line-height: 1; }
-  .stage-label { font-size: 15px; font-weight: 800; color: #0f172a; text-align: center; }
+  .stage-emoji { font-size: 88px; line-height: 1; }
+  .stage-label { font-size: 14px; font-weight: 800; color: var(--text); text-align: center; }
 
+  /* Bold Unwrap CTA & Balanced Controls */
   .home-pad { padding: 0 14px; }
   .unwrap-btn {
-    width: 100%; height: 60px; border: none; border-radius: 999px;
-    background: var(--gold-btn); color: #0f172a; font-size: 22px; font-weight: 900;
-    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.3);
+    width: 100%; height: 62px; border: 2px solid #fde68a; border-radius: 999px;
+    background: var(--gold-btn); color: #0f172a; font-size: 21px; font-weight: 900;
+    box-shadow: 0 12px 24px rgba(217, 119, 6, 0.28);
     display: flex; align-items: center; justify-content: center; gap: 10px;
-    cursor: pointer; margin-top: 8px;
+    cursor: pointer; margin-top: 4px;
   }
+  .unwrap-btn:active { transform: scale(0.98); }
   .unwrap-btn:disabled { opacity: 0.72; cursor: not-allowed; }
 
-  .controls-row { display: grid; grid-template-columns: 1.38fr 1fr; gap: 12px; margin-top: 14px; }
+  .controls-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 14px; }
   .boost-pill {
-    height: 54px; padding: 0 18px; border-radius: 999px;
-    background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    height: 56px; padding: 0 18px; border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff, #eff6ff);
+    border: 1.5px solid #bfdbfe; box-shadow: var(--shadow-sm);
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 15px; font-weight: 800; color: #0f172a; cursor: pointer;
+    font-size: 15px; font-weight: 800; color: var(--text); cursor: pointer;
   }
-  .boost-count { background: #e2e8f0; padding: 3px 10px; border-radius: 999px; font-size: 13px; }
+  .boost-count { background: #dbeafe; color: var(--blue-dark); padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 900; }
   .switch-pill {
-    height: 54px; padding: 4px; border-radius: 999px;
-    background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    height: 56px; padding: 4px; border-radius: 999px;
+    background: #e2e8f0; border: 1.5px solid #cbd5e1; box-shadow: inset 0 2px 5px rgba(15,23,42,0.08);
     display: grid; grid-template-columns: 1fr 1fr; gap: 4px; cursor: pointer;
   }
-  .switch-side { border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #475569; }
-  .switch-side.on-coin { background: #fbbf24; color: #92400e; }
-  .switch-side.on-star { background: #f59e0b; color: #fff; }
+  .switch-side { border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #475569; transition: all 0.2s; }
+  .switch-side.on-coin { background: #ffffff; color: #92400e; box-shadow: 0 3px 8px rgba(15,23,42,0.12); }
+  .switch-side.on-star { background: var(--gold); color: #ffffff; box-shadow: 0 3px 10px rgba(245,158,11,0.35); }
 
   .claim-bar {
-    display: none; margin-bottom: 10px; padding: 10px 14px; border-radius: 18px;
-    background: rgba(255, 251, 235, 0.96); border: 2px solid #f59e0b;
+    display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 18px;
+    background: #fffbeb; border: 2px solid var(--gold); box-shadow: var(--shadow-sm);
     align-items: center; justify-content: space-between; gap: 10px;
   }
   .claim-bar.show { display: flex; }
 
-  .glass-card { background: var(--glass); border: 1.5px solid var(--border); border-radius: 20px; padding: 16px; margin: 12px 14px; box-shadow: var(--shadow); }
+  /* Secondary Tabs */
+  .glass-card { background: var(--glass-card); border: 1.5px solid var(--border); border-radius: 22px; padding: 16px; margin: 12px 14px; box-shadow: var(--shadow-sm); }
   .rewards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 14px; }
-  .reward-card { background: var(--glass-strong); border: 1.5px solid var(--border); border-radius: 20px; padding: 12px; box-shadow: var(--shadow); text-align: center; }
-  .btn { border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff; background: var(--blue); }
-  .btn-green { background: var(--green); }
-  .btn-red { background: var(--red); }
-  .btn-soft { background: rgba(255,255,255,0.85); color: var(--text); border: 1px solid var(--line); }
-  .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+  .reward-card { background: var(--glass-card); border: 1.5px solid var(--border); border-radius: 20px; padding: 14px; box-shadow: var(--shadow-sm); text-align: center; }
+  .btn { border: none; border-radius: 14px; padding: 12px 16px; font-weight: 800; font-size: 14px; cursor: pointer; color: #fff; background: linear-gradient(180deg, #3b82f6, var(--blue-dark)); box-shadow: 0 6px 14px rgba(37,99,235,0.22); }
+  .btn-green { background: linear-gradient(180deg, #22c55e, var(--green)); box-shadow: 0 6px 14px rgba(22,163,74,0.22); }
+  .btn-red { background: linear-gradient(180deg, #ef4444, var(--red)); }
+  .btn-soft { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+  .btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 12px; }
   .game-tabs { display: flex; gap: 8px; padding: 12px 14px 0; }
   .game-tabs button { flex: 1; }
   .game-panel { display: none; }
   .game-panel.active { display: block; }
-  .crash-display { font-size: 36px; font-weight: 900; text-align: center; padding: 18px 0; color: var(--green); }
-  .bet-input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: rgba(255,255,255,0.94); margin-bottom: 10px; font-size: 14px; }
+  .crash-display { font-size: 38px; font-weight: 900; text-align: center; padding: 18px 0; color: var(--green); }
+  .bet-input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; margin-bottom: 10px; font-size: 15px; font-weight: 700; }
   .ball-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
-  .ball-btn { padding: 16px 8px; font-size: 20px; background: rgba(255,255,255,0.9); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; }
-  .task-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .ball-btn { padding: 18px 8px; font-size: 22px; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; cursor: pointer; }
+  .task-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .task-item:last-child { border-bottom: none; }
   .muted { color: var(--muted); font-size: 12px; }
 
-  .bottom-wrap { position: fixed; bottom: 10px; left: 12px; right: 12px; z-index: 70; }
-  .bottom-nav { background: var(--glass-strong); border: 1.5px solid var(--border); border-radius: 26px; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14); display: flex; justify-content: space-around; padding: 6px 4px; }
-  .nav-item { background: none; border: none; color: #475569; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; padding: 6px 4px; border-radius: 18px; cursor: pointer; }
-  .nav-item span { font-size: 20px; }
-  .nav-item.active { background: linear-gradient(180deg, #60a5fa, #2563eb); color: #fff; }
-  #toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; display: none; }
+  /* Bottom Navigation */
+  .bottom-wrap { position: fixed; bottom: 12px; left: 14px; right: 14px; z-index: 70; }
+  .bottom-nav {
+    background: var(--glass-card); backdrop-filter: blur(18px);
+    border: 1.5px solid var(--border); border-radius: 28px;
+    box-shadow: var(--shadow-md); display: flex; justify-content: space-around; padding: 6px;
+  }
+  .nav-item {
+    background: none; border: none; color: #475569; font-size: 11px; font-weight: 800;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    flex: 1; padding: 8px 4px; border-radius: 20px; cursor: pointer;
+  }
+  .nav-item span { font-size: 21px; }
+  .nav-item.active { background: linear-gradient(180deg, #3b82f6, var(--blue-dark)); color: #fff; box-shadow: 0 6px 14px rgba(37,99,235,0.28); }
+  #toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; display: none; }
 </style>
 </head>
 <body>
@@ -176,6 +194,7 @@
   <div class="menu-popover" id="menu-popover">
     <button class="menu-item" onclick="inviteFriend(); closeMenu();">📤 Share App</button>
     <button class="menu-item" onclick="toggleSlideDir(); closeMenu();">↔️ Flip Slide Dir</button>
+    <button class="menu-item" onclick="switchPage('profile'); closeMenu();">👤 Profile</button>
     <button class="menu-item" onclick="location.reload();">🔄 Reload</button>
     <button class="menu-item danger" onclick="resetProgress(); closeMenu();">🗑️ Reset Data</button>
   </div>
@@ -186,7 +205,7 @@
     <div class="bal-left"><div class="coin-ico">🪙</div><span id="coins">11,450</span></div>
     <button class="plus-btn" type="button" onclick="event.stopPropagation(); tapCoin();">+</button>
   </div>
-  <div class="bal-pill" onclick="setMode('star')">
+  <div class="bal-pill star-pill" onclick="setMode('star')">
     <div class="bal-left"><span class="star-ico">★</span><span id="stars">2,340</span></div>
     <button class="plus-btn" type="button" onclick="event.stopPropagation(); tapStar();">+</button>
   </div>
@@ -194,24 +213,19 @@
 <div id="toast"></div>
 
 <div id="page-home" class="page active">
-  <div class="user-handle-line" onclick="switchPage('profile')">
-    <span class="handle-badge">R</span>
-    <span>username 21</span>
-  </div>
-
   <div class="stage-wrap" id="stage-wrap">
     <div class="stage-track" id="stage-track"></div>
   </div>
 
   <div class="home-pad">
     <div class="claim-bar" id="claim-bar">
-      <div><div style="font-size:13px;font-weight:900;" id="claim-title">Highlighted!</div><div class="muted">Tap Claim to resume</div></div>
+      <div><div style="font-size:14px;font-weight:900;" id="claim-title">Highlighted!</div><div class="muted">Tap Claim to resume</div></div>
       <button class="btn btn-green btn-sm" type="button" onclick="claimWonItem()">Claim</button>
     </div>
 
     <button class="unwrap-btn" id="unwrap-btn" type="button" onclick="startUnwrap()">
       <span id="unwrap-text">Unwrap for 500</span>
-      <span class="coin-ico" id="unwrap-ico" style="width:26px;height:26px;font-size:14px;">🪙</span>
+      <span class="coin-ico" id="unwrap-ico" style="width:28px;height:28px;font-size:15px;">🪙</span>
     </button>
 
     <div class="controls-row">
@@ -260,8 +274,12 @@
 </div>
 <div id="page-market" class="page"><div class="rewards-grid" id="market-rewards"></div></div>
 <div id="page-profile" class="page">
-  <div class="glass-card" style="text-align:center;"><div style="font-size:48px;">👨‍🚀</div><div style="font-size:18px;font-weight:900;">username 21</div><div class="muted">@official_raviraaz</div></div>
-  <div class="glass-card"><div id="owned-list" class="muted">No rewards claimed yet.</div></div>
+  <div class="glass-card" style="text-align:center;">
+    <div style="font-size:52px;">👨‍🚀</div>
+    <div style="font-size:20px;font-weight:900;margin-top:6px;">RAVI RAAZ</div>
+    <div class="muted">@official_raviraaz</div>
+  </div>
+  <div class="glass-card"><div style="font-weight:800;margin-bottom:8px;">Claimed Rewards</div><div id="owned-list" class="muted">No rewards claimed yet.</div></div>
 </div>
 
 <div class="bottom-wrap">
@@ -287,7 +305,7 @@
   ];
   const COST = { coin: 500, star: 7 };
 
-  let state = JSON.parse(localStorage.getItem('spacex_ui_v6')) || {
+  let state = JSON.parse(localStorage.getItem('spacex_ui_v7')) || {
     coins: 11450, stars: 2340, owned: [], doneTasks: [],
     mode: 'coin', reverseSlide: false, boosts: 1
   };
@@ -295,7 +313,7 @@
   let trackX = 0, speed = 0.65, spinning = false, waitingClaim = false, wonItem = null;
 
   function save() {
-    localStorage.setItem('spacex_ui_v6', JSON.stringify(state));
+    localStorage.setItem('spacex_ui_v7', JSON.stringify(state));
     document.getElementById('coins').textContent = state.coins.toLocaleString();
     document.getElementById('stars').textContent = state.stars.toLocaleString();
     document.getElementById('boost-count').textContent = `${state.boosts} v`;
@@ -446,7 +464,7 @@
     else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); showToast('Link copied!'); }
   }
   function resetProgress() {
-    localStorage.removeItem('spacex_ui_v6');
+    localStorage.removeItem('spacex_ui_v7');
     state = { coins: 11450, stars: 2340, owned: [], doneTasks: [], mode: 'coin', reverseSlide: false, boosts: 1 };
     waitingClaim = false; spinning = false; speed = 0.65; clearStageHighlight();
     document.getElementById('claim-bar').classList.remove('show'); save(); renderTasks(); showToast('Reset done');
