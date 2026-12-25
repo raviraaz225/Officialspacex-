@@ -3,287 +3,448 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SpaceX Mines</title>
+  <title>SpaceX Game</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0c101a;
-      --card: #151c2c;
-      --tile: #1f2940;
-      --tile-hover: #293654;
-      --safe: #16a34a;
-      --mine: #dc2626;
-      --text: #f3f6fc;
-      --muted: #9aa7c2;
-      --accent: #38bdf8;
+      --bg: #050b1f;
+      --neon: #1ec8ff;
+      --gold: #ffcf26;
+      --panel: rgba(8, 22, 62, 0.88);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: #fff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       display: flex;
       justify-content: center;
-      padding: 14px;
+      min-height: 100vh;
     }
     .app {
       width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
-    }
-    .top {
+      max-width: 440px;
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      position: relative;
+      background: radial-gradient(circle at 50% 18%, #153c96 0%, #071333 55%, #040918 100%);
+      overflow-x: hidden;
+    }
+
+    /* Slim Top Header: [Circle Back] [SpaceX Game] ......... [Circle 3-Dot] */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 52px;
+      padding: 6px 12px;
+      display: flex;
       align-items: center;
-      margin-bottom: 12px;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(4, 12, 34, 0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(30, 200, 255, 0.25);
     }
-    .title { font-weight: 700; font-size: 18px; }
-    .badge {
-      font-size: 12px;
-      color: var(--accent);
-      background: rgba(56,189,248,0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat {
-      background: var(--tile);
-      border-radius: 12px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-    .stat .k { font-size: 11px; color: var(--muted); }
-    .stat .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
-    .controls {
+    .top-left {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
-    select, button {
-      border: 0;
+    .circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--neon);
+      background: rgba(10, 32, 82, 0.85);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(30, 200, 255, 0.35);
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 0 12px rgba(30, 200, 255, 0.55);
+    }
+
+    /* 3-dot dropdown */
+    .menu-wrap { position: relative; }
+    .menu-pop {
+      position: absolute;
+      right: 0;
+      top: 44px;
+      width: 185px;
+      background: #0a1b47;
+      border: 1px solid rgba(30, 200, 255, 0.45);
       border-radius: 12px;
-      font-weight: 600;
-      font-size: 14px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 50;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .menu-pop.open { display: flex; }
+    .menu-pop button {
+      background: transparent;
+      border: 0;
+      color: #fff;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
       cursor: pointer;
     }
-    select {
-      background: var(--tile);
-      color: var(--text);
-      padding: 10px 12px;
+    .menu-pop button:hover { background: rgba(30, 200, 255, 0.16); }
+
+    /* Poster Hero Section */
+    .poster-stage {
+      position: relative;
+      padding: 10px 12px 84px;
       flex: 1;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #061018;
-      padding: 10px 14px;
-      flex: 1.4;
+    .poster-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 200, 255, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      background: #061233;
     }
-    .btn-cash {
-      background: var(--safe);
-      color: #fff;
-      padding: 10px 14px;
+    .poster-img {
       width: 100%;
-      margin-top: 10px;
+      display: block;
+      aspect-ratio: 9 / 15.2;
+      object-fit: cover;
     }
-    .btn-cash:disabled { opacity: 0.45; cursor: not-allowed; }
-    .grid {
+    /* Subtle coin badge placed below header inside poster area */
+    .coin-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(5, 14, 38, 0.85);
+      border: 1.5px solid var(--gold);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .coin-pill button {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 0;
+      background: #22c55e;
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* Interactive hotspots aligned to poster */
+    .play-hotspot {
+      position: absolute;
+      left: 17%;
+      right: 17%;
+      top: 40.5%;
+      height: 9.5%;
+      border-radius: 999px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    .grid-hotspots {
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      top: 53.5%;
+      height: 20%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .grid-hotspots button {
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* Mines Overlay Screen */
+    .screen {
+      display: none;
+      padding: 14px;
+      gap: 12px;
+      flex-direction: column;
+      padding-bottom: 88px;
+    }
+    .screen.active { display: flex; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(30, 200, 255, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .mines-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
+      margin-top: 10px;
     }
     .tile {
-      aspect-ratio: 1 / 1;
-      background: var(--tile);
+      aspect-ratio: 1;
       border-radius: 12px;
+      border: 1px solid rgba(30, 200, 255, 0.45);
+      background: linear-gradient(180deg, #163b8a, #0b1e4d);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tile.safe { background: linear-gradient(180deg, #16a34a, #14532d); border-color: #4ade80; }
+    .tile.mine { background: linear-gradient(180deg, #dc2626, #7f1d1d); border-color: #f87171; }
+    .btn-gold {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 0;
+      background: linear-gradient(180deg, #ffe259, #f59e0b);
+      color: #111827;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 68px;
+      background: rgba(5, 13, 36, 0.96);
+      border-top: 1px solid rgba(30, 200, 255, 0.3);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 30;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: #cbd5e1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      user-select: none;
-      transition: transform 0.08s ease, background 0.15s ease;
+      gap: 3px;
+      font-size: 11px;
+      cursor: pointer;
     }
-    .tile:active { transform: scale(0.95); }
-    .tile:hover:not(.open) { background: var(--tile-hover); }
-    .tile.safe { background: rgba(22,163,74,0.22); border: 1px solid rgba(22,163,74,0.6); }
-    .tile.mine { background: rgba(220,38,38,0.28); border: 1px solid rgba(220,38,38,0.75); }
-    .msg {
-      margin-top: 10px;
-      min-height: 20px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
+    .nav-btn.active {
+      color: var(--gold);
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="top">
-      <div class="title">SpaceX Mines</div>
-      <div class="badge" id="userBadge">@Officialspacexbot</div>
-    </div>
+    <!-- Slim Top Header -->
+    <header class="topbar">
+      <div class="top-left">
+        <button class="circle-btn" id="backBtn" aria-label="Back">←</button>
+        <div class="brand-title">SpaceX Game</div>
+      </div>
+      <div class="menu-wrap">
+        <button class="circle-btn" id="menuBtn" aria-label="Menu">⋮</button>
+        <div class="menu-pop" id="menuPop">
+          <button onclick="openScreen('home')">Home Poster</button>
+          <button onclick="openScreen('mines')">Play Mines</button>
+          <button onclick="claimBonus()">+100 Daily Bonus</button>
+          <button onclick="closeApp()">Close App</button>
+        </div>
+      </div>
+    </header>
 
-    <div class="stats">
-      <div class="stat"><div class="k">Multiplier</div><div class="v" id="mult">1.00x</div></div>
-      <div class="stat"><div class="k">Safe Picks</div><div class="v" id="picks">0</div></div>
-      <div class="stat"><div class="k">Best</div><div class="v" id="best">0</div></div>
-    </div>
+    <!-- Home Screen (Poster Layout) -->
+    <main class="screen active" id="screen-home" style="padding: 8px 10px 84px;">
+      <div class="poster-card">
+        <!-- Repo mein poster image ka naam yahan match rakhein -->
+        <img src="46856.png" alt="SpaceX Game Poster" class="poster-img" onerror="this.style.display='none'" />
+        <div class="coin-pill">
+          <span>🪙</span>
+          <span id="coinDisplay">1,250</span>
+          <button onclick="claimBonus()" title="Add Coins">+</button>
+        </div>
+        <button class="play-hotspot" aria-label="Play Mines" onclick="openScreen('mines')"></button>
+        <div class="grid-hotspots">
+          <button aria-label="Challenges" onclick="openTabInfo('Challenges')"></button>
+          <button aria-label="Mini Games" onclick="openScreen('mines')"></button>
+          <button aria-label="Daily Rewards" onclick="claimBonus()"></button>
+          <button aria-label="Market" onclick="openTabInfo('Market')"></button>
+        </div>
+      </div>
+    </main>
 
-    <div class="controls">
-      <select id="mineCount" aria-label="Mines count">
-        <option value="3">3 Mines</option>
-        <option value="5" selected>5 Mines</option>
-        <option value="8">8 Mines</option>
-        <option value="12">12 Mines</option>
-      </select>
-      <button class="btn-primary" id="newGameBtn">New Round</button>
-    </div>
+    <!-- SpaceX Mines Gameplay Screen -->
+    <section class="screen" id="screen-mines">
+      <div class="panel">
+        <div class="row-between">
+          <strong>SpaceX Mines</strong>
+          <span>Coins: <strong id="minesCoins">1,250</strong></span>
+        </div>
+        <div class="row-between" style="margin-top: 8px; font-size: 13px; color: #bae6fd;">
+          <span>Multiplier: <strong id="multText">1.00x</strong></span>
+          <span id="statusText">Tap safe tiles</span>
+        </div>
+        <div class="mines-grid" id="minesGrid"></div>
+        <div style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button class="btn-gold" onclick="startRound()">New Round</button>
+          <button class="btn-gold" onclick="cashOut()">Cash Out</button>
+        </div>
+      </div>
+    </section>
 
-    <div class="grid" id="grid"></div>
-    <button class="btn-cash" id="cashOutBtn" disabled>Cash Out (Save Score)</button>
-    <div class="msg" id="msg">Safe tiles tap karo, mine se bacho!</div>
+    <!-- Secondary Tabs -->
+    <section class="screen" id="screen-info">
+      <div class="panel">
+        <h3 id="infoTitle" style="margin: 0 0 8px;">Section</h3>
+        <p id="infoText" style="margin: 0; color: #cbd5e1; font-size: 14px;"></p>
+      </div>
+    </section>
+
+    <!-- Bottom Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="openScreen('home')">🏠<span>Home</span></button>
+      <button class="nav-btn" data-tab="task" onclick="openTabInfo('Task')">📋<span>Task</span></button>
+      <button class="nav-btn" data-tab="dal" onclick="openTabInfo('Dal')">🎁<span>Dal</span></button>
+      <button class="nav-btn" data-tab="market" onclick="openTabInfo('Market')">🛒<span>Market</span></button>
+      <button class="nav-btn" data-tab="profile" onclick="openTabInfo('Profile')">👤<span>Profile</span></button>
+    </nav>
   </div>
 
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (u && u.first_name) {
-        document.getElementById("userBadge").textContent = "Hi, " + u.first_name;
-      }
-    }
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
 
-    const SIZE = 25;
+    let coins = 1250;
     let mines = new Set();
     let revealed = new Set();
     let gameOver = false;
-    let totalMines = 5;
-    let bestScore = Number(localStorage.getItem("spacex_mines_best") || 0);
+    let currentScreen = 'home';
 
-    const gridEl = document.getElementById("grid");
-    const multEl = document.getElementById("mult");
-    const picksEl = document.getElementById("picks");
-    const bestEl = document.getElementById("best");
-    const msgEl = document.getElementById("msg");
-    const cashOutBtn = document.getElementById("cashOutBtn");
-    const mineSelect = document.getElementById("mineCount");
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPop = document.getElementById('menuPop');
+    menuBtn.addEventListener('click', () => menuPop.classList.toggle('open'));
 
-    bestEl.textContent = bestScore;
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (currentScreen !== 'home') openScreen('home');
+      else closeApp();
+    });
 
-    function calcMultiplier(safeCount, mineCount) {
-      if (safeCount === 0) return 1.0;
-      let mult = 1;
-      for (let i = 0; i < safeCount; i++) {
-        mult *= (SIZE - i) / (SIZE - mineCount - i);
+    function closeApp() {
+      if (tg) tg.close();
+      else window.history.back();
+    }
+
+    function updateCoins() {
+      const formatted = coins.toLocaleString('en-US');
+      document.getElementById('coinDisplay').textContent = formatted;
+      document.getElementById('minesCoins').textContent = formatted;
+    }
+
+    function claimBonus() {
+      coins += 100;
+      updateCoins();
+      menuPop.classList.remove('open');
+      alert('+100 coins added!');
+    }
+
+    function openScreen(name) {
+      menuPop.classList.remove('open');
+      currentScreen = name;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      if (name === 'home') document.getElementById('screen-home').classList.add('active');
+      else if (name === 'mines') {
+        document.getElementById('screen-mines').classList.add('active');
+        if (!mines.size) startRound();
       }
-      return Number((mult * 0.96).toFixed(2));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    }
+
+    function openTabInfo(title) {
+      menuPop.classList.remove('open');
+      currentScreen = 'info';
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-info').classList.add('active');
+      document.getElementById('infoTitle').textContent = title;
+      document.getElementById('infoText').textContent = `${title} module is ready to connect with your SpaceX Mines backend.`;
     }
 
     function startRound() {
-      totalMines = Number(mineSelect.value);
       mines = new Set();
       revealed = new Set();
       gameOver = false;
-
-      while (mines.size < totalMines) {
-        mines.add(Math.floor(Math.random() * SIZE));
-      }
-
-      gridEl.innerHTML = "";
-      for (let i = 0; i < SIZE; i++) {
-        const tile = document.createElement("div");
-        tile.className = "tile";
-        tile.dataset.idx = i;
-        tile.addEventListener("click", () => onTileClick(i, tile));
-        gridEl.appendChild(tile);
-      }
-
-      updateHud();
-      cashOutBtn.disabled = true;
-      msgEl.textContent = `Round shuru (${totalMines} mines).`;
+      while (mines.size < 5) mines.add(Math.floor(Math.random() * 25));
+      document.getElementById('multText').textContent = '1.00x';
+      document.getElementById('statusText').textContent = 'Tap safe tiles';
+      renderGrid();
     }
 
-    function onTileClick(idx, tile) {
-      if (gameOver || revealed.has(idx)) return;
-      revealed.add(idx);
-      tile.classList.add("open");
+    function renderGrid() {
+      const grid = document.getElementById('minesGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 25; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'tile';
+        if (revealed.has(i)) {
+          btn.classList.add('safe');
+          btn.textContent = '💎';
+        } else if (gameOver && mines.has(i)) {
+          btn.classList.add('mine');
+          btn.textContent = '💣';
+        }
+        btn.onclick = () => tapTile(i);
+        grid.appendChild(btn);
+      }
+    }
 
-      if (mines.has(idx)) {
+    function tapTile(i) {
+      if (gameOver || revealed.has(i)) return;
+      if (mines.has(i)) {
         gameOver = true;
-        tile.classList.add("mine");
-        tile.textContent = "💣";
-        revealAllMines(idx);
-        cashOutBtn.disabled = true;
-        msgEl.textContent = "Boom! Mine hit ho gaya. New Round dabao.";
-        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("error");
+        document.getElementById('statusText').textContent = 'Mine hit! Round over.';
+        renderGrid();
         return;
       }
-
-      tile.classList.add("safe");
-      tile.textContent = "💎";
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-
-      const safeCount = revealed.size;
-      updateHud();
-      cashOutBtn.disabled = false;
-
-      if (safeCount === SIZE - totalMines) {
-        finishCashOut(true);
-      }
+      revealed.add(i);
+      const mult = (1 + revealed.size * 0.25).toFixed(2);
+      document.getElementById('multText').textContent = mult + 'x';
+      renderGrid();
     }
 
-    function revealAllMines(hitIdx) {
-      const tiles = gridEl.children;
-      mines.forEach((m) => {
-        if (m !== hitIdx) {
-          tiles[m].classList.add("open", "mine");
-          tiles[m].textContent = "💣";
-        }
-      });
-    }
-
-    function updateHud() {
-      const safeCount = revealed.size;
-      const mult = calcMultiplier(safeCount, totalMines);
-      picksEl.textContent = safeCount;
-      multEl.textContent = mult.toFixed(2) + "x";
-    }
-
-    function finishCashOut(clearedBoard = false) {
+    function cashOut() {
       if (gameOver || revealed.size === 0) return;
+      const mult = 1 + revealed.size * 0.25;
+      const reward = Math.round(50 * mult);
+      coins += reward;
+      updateCoins();
       gameOver = true;
-      cashOutBtn.disabled = true;
-
-      const mult = calcMultiplier(revealed.size, totalMines);
-      const score = Math.round(revealed.size * mult * 10);
-      if (score > bestScore) {
-        bestScore = score;
-        localStorage.setItem("spacex_mines_best", String(bestScore));
-        bestEl.textContent = bestScore;
-      }
-
-      revealAllMines(-1);
-      msgEl.textContent = clearedBoard
-        ? `Board clear! Score: ${score} (${mult}x)`
-        : `Cash Out! Score: ${score} (${mult}x)`;
-
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+      document.getElementById('statusText').textContent = `Cashed out +${reward} coins!`;
     }
-
-    document.getElementById("newGameBtn").addEventListener("click", startRound);
-    cashOutBtn.addEventListener("click", () => finishCashOut(false));
-    mineSelect.addEventListener("change", startRound);
 
     startRound();
   </script>
