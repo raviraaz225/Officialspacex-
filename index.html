@@ -6,10 +6,10 @@
 <title>SpaceX Mini App</title>
 <style>
   :root {
-    --glass: rgba(255, 255, 255, 0.8);
-    --glass-strong: rgba(255, 255, 255, 0.95);
-    --border: rgba(255, 255, 255, 0.96);
-    --line: rgba(148, 163, 184, 0.25);
+    --glass: rgba(255, 255, 255, 0.88);
+    --glass-strong: rgba(255, 255, 255, 0.96);
+    --border: rgba(255, 255, 255, 0.98);
+    --line: rgba(148, 163, 184, 0.24);
     --text: #0f172a;
     --muted: #64748b;
     --blue: #2563eb;
@@ -22,36 +22,33 @@
   body {
     min-height: 100vh; color: var(--text); padding-bottom: 98px; overflow-x: hidden;
     background:
-      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.96), transparent 42%),
-      radial-gradient(circle at 85% 24%, rgba(196, 181, 253, 0.42), transparent 45%),
-      radial-gradient(circle at 20% 78%, rgba(125, 211, 252, 0.5), transparent 48%),
-      linear-gradient(165deg, #dceeff 0%, #eef5ff 45%, #e2e8f0 100%);
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.96), transparent 44%),
+      radial-gradient(circle at 85% 24%, rgba(196, 181, 153, 0.22), transparent 45%),
+      radial-gradient(circle at 82% 18%, rgba(196, 181, 253, 0.42), transparent 46%),
+      radial-gradient(circle at 20% 78%, rgba(125, 211, 252, 0.48), transparent 50%),
+      linear-gradient(165deg, #e3f0ff 0%, #f3f6ff 48%, #e6ecff 100%);
   }
 
-  /* Spaced Top Header */
-  .top-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 16px; }
-  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  /* Header Bar */
+  .top-wrap { position: sticky; top: 12px; z-index: 60; padding: 0 14px; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .header-pill {
-    flex: 1; height: 50px; padding: 5px 14px 5px 6px; border-radius: 999px;
+    flex: 1; height: 54px; padding: 0 18px; border-radius: 999px;
     background: var(--glass); backdrop-filter: blur(16px); border: 1.5px solid var(--border);
-    box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px;
   }
-  .header-left { display: flex; align-items: center; gap: 10px; }
-  .back-circle {
-    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
-    background: rgba(255,255,255,0.9); color: #0f172a; font-size: 16px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  .back-btn {
+    background: none; border: none; color: #0f172a; font-size: 20px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
-  .brand-logo { font-size: 15px; font-weight: 900; color: #0f172a; }
-  .brand-logo span { color: var(--blue); }
+  .brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.4px; color: #0f172a; }
   .dots-btn {
-    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
     background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
-    color: #0f172a; font-size: 17px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    color: #0f172a; font-size: 18px; font-weight: 900; cursor: pointer;
   }
   .menu-popover {
-    display: none; position: absolute; top: 60px; right: 16px; width: 185px;
+    display: none; position: absolute; top: 64px; right: 14px; width: 190px;
     background: var(--glass-strong); border: 1px solid var(--border); border-radius: 16px;
     box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16); padding: 6px; z-index: 90;
   }
@@ -59,129 +56,120 @@
   .menu-item { width: 100%; background: none; border: none; text-align: left; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; }
   .menu-item.danger { color: var(--red); }
 
-  /* Spaced Coins Row Outside Box */
-  .balance-row {
-    display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px;
-    padding: 20px 16px 14px;
-  }
+  /* Two Pills Outside Box */
+  .balance-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 14px 8px; }
   .bal-pill {
-    height: 44px; padding: 0 14px; border-radius: 999px;
+    height: 52px; padding: 0 10px 0 12px; border-radius: 999px;
     background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .bal-left { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
-  .coin-ico { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fef08a, #eab308); display: flex; align-items: center; justify-content: center; font-size: 13px; }
-  .plus-btn { width: 24px; height: 24px; border-radius: 50%; border: none; background: linear-gradient(135deg, #60a5fa, #2563eb); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .bal-left { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; }
+  .coin-ico { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fef08a, #eab308); display: flex; align-items: center; justify-content: center; font-size: 13px; color: #92400e; font-weight: 900; }
+  .star-ico { color: #f59e0b; font-size: 21px; line-height: 1; }
+  .plus-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: none;
+    background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff;
+    font-weight: 800; font-size: 18px; cursor: pointer; flex-shrink: 0;
+  }
 
-  .page { display: none; padding: 8px 16px 16px; }
+  /* Username Center Line */
+  .user-handle-line {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 20px 14px 14px; font-size: 26px; font-weight: 900; color: #0f172a;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.9); cursor: pointer;
+  }
+  .handle-badge {
+    width: 30px; height: 30px; border-radius: 50%; border: 2px solid #334155;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900;
+  }
+
+  .page { display: none; padding: 4px 0 12px; }
   .page.active { display: block; }
 
-  /* Clean, Calm Center Stage */
-  .stage-wrap { position: relative; overflow: hidden; width: 100%; padding: 16px 0 18px; }
-  .stage-pointer {
-    position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
-    width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent;
-    border-top: 11px solid #f59e0b; z-index: 12; pointer-events: none;
-  }
-  .stage-track { display: flex; gap: 16px; width: max-content; will-change: transform; align-items: center; }
+  /* Sliding Reward Strip */
+  .stage-wrap { position: relative; overflow: hidden; width: 100%; padding: 8px 0 14px; }
+  .stage-track { display: flex; gap: 14px; width: max-content; will-change: transform; padding-left: 14px; }
   .stage-item {
-    width: 146px; height: 146px; flex-shrink: 0; border-radius: 26px;
-    background: var(--glass); border: 2px solid var(--border); box-shadow: var(--shadow);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    transition: transform 0.22s, border-color 0.22s;
+    width: 196px; height: 206px; flex-shrink: 0; border-radius: 24px;
+    background: var(--glass-strong); border: 2px solid var(--border); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 14px; transition: transform 0.22s, border-color 0.22s;
   }
   .stage-item.highlight {
-    transform: scale(1.06);
-    border-color: #f59e0b;
-    background: rgba(255, 251, 235, 0.98);
-    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+    transform: scale(1.04); border-color: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 14px 26px rgba(245, 158, 11, 0.25);
   }
-  .stage-emoji { font-size: 68px; line-height: 1; }
-  .stage-label { font-size: 12px; font-weight: 800; color: #334155; }
+  .stage-emoji { font-size: 92px; line-height: 1; }
+  .stage-label { font-size: 15px; font-weight: 800; color: #0f172a; text-align: center; }
 
+  .home-pad { padding: 0 14px; }
   .unwrap-btn {
-    width: 100%; height: 56px; border: none; border-radius: 999px;
-    background: var(--gold-btn); color: #0f172a; font-size: 19px; font-weight: 900;
-    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.28);
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    cursor: pointer; margin-top: 10px;
+    width: 100%; height: 60px; border: none; border-radius: 999px;
+    background: var(--gold-btn); color: #0f172a; font-size: 22px; font-weight: 900;
+    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.3);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    cursor: pointer; margin-top: 8px;
   }
-  .unwrap-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+  .unwrap-btn:disabled { opacity: 0.72; cursor: not-allowed; }
 
-  .controls-row {
-    display: grid; grid-template-columns: 1.4fr 0.95fr; gap: 12px;
-    margin-top: 16px; align-items: center;
-  }
+  .controls-row { display: grid; grid-template-columns: 1.38fr 1fr; gap: 12px; margin-top: 14px; }
   .boost-pill {
-    height: 46px; padding: 0 16px; border-radius: 999px;
+    height: 54px; padding: 0 18px; border-radius: 999px;
     background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 13px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 15px; font-weight: 800; color: #0f172a; cursor: pointer;
   }
-  .boost-count { background: rgba(15, 23, 42, 0.1); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+  .boost-count { background: #e2e8f0; padding: 3px 10px; border-radius: 999px; font-size: 13px; }
   .switch-pill {
-    height: 46px; padding: 4px; border-radius: 999px;
+    height: 54px; padding: 4px; border-radius: 999px;
     background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
     display: grid; grid-template-columns: 1fr 1fr; gap: 4px; cursor: pointer;
   }
-  .switch-side { border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; color: #475569; }
-  .switch-side.on-coin { background: #fbbf24; color: #0f172a; }
+  .switch-side { border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #475569; }
+  .switch-side.on-coin { background: #fbbf24; color: #92400e; }
   .switch-side.on-star { background: #f59e0b; color: #fff; }
 
-  .luck-card {
-    margin-top: 20px; padding: 14px 16px; border-radius: 22px;
-    background: var(--glass); border: 1.5px solid var(--border); box-shadow: var(--shadow);
-  }
-  .luck-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .luck-text { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-  .more-luck-btn { border: none; border-radius: 999px; padding: 8px 14px; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .luck-bar { height: 8px; border-radius: 999px; background: rgba(148,163,184,0.25); overflow: hidden; margin-top: 10px; }
-  .luck-fill { height: 100%; width: 35%; background: linear-gradient(90deg, #22c55e, #16a34a); border-radius: 999px; transition: width 0.3s; }
-
   .claim-bar {
-    display: none; margin-top: 12px; padding: 12px 14px; border-radius: 18px;
+    display: none; margin-bottom: 10px; padding: 10px 14px; border-radius: 18px;
     background: rgba(255, 251, 235, 0.96); border: 2px solid #f59e0b;
     align-items: center; justify-content: space-between; gap: 10px;
   }
   .claim-bar.show { display: flex; }
 
-  .glass-card { background: var(--glass); border: 1.5px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
-  .rewards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .reward-card { background: var(--glass); border: 1.5px solid var(--border); border-radius: 20px; padding: 12px; box-shadow: var(--shadow); }
-  .reward-art { height: 88px; border-radius: 14px; background: rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 8px; }
+  .glass-card { background: var(--glass); border: 1.5px solid var(--border); border-radius: 20px; padding: 16px; margin: 12px 14px; box-shadow: var(--shadow); }
+  .rewards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 14px; }
+  .reward-card { background: var(--glass-strong); border: 1.5px solid var(--border); border-radius: 20px; padding: 12px; box-shadow: var(--shadow); text-align: center; }
   .btn { border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff; background: var(--blue); }
   .btn-green { background: var(--green); }
   .btn-red { background: var(--red); }
   .btn-soft { background: rgba(255,255,255,0.85); color: var(--text); border: 1px solid var(--line); }
   .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
-  .game-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .game-tabs { display: flex; gap: 8px; padding: 12px 14px 0; }
   .game-tabs button { flex: 1; }
   .game-panel { display: none; }
   .game-panel.active { display: block; }
   .crash-display { font-size: 36px; font-weight: 900; text-align: center; padding: 18px 0; color: var(--green); }
-  .bet-input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: rgba(255,255,255,0.92); margin-bottom: 10px; font-size: 14px; }
+  .bet-input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: rgba(255,255,255,0.94); margin-bottom: 10px; font-size: 14px; }
   .ball-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
-  .ball-btn { padding: 16px 8px; font-size: 20px; background: rgba(255,255,255,0.88); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; }
+  .ball-btn { padding: 16px 8px; font-size: 20px; background: rgba(255,255,255,0.9); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; }
   .task-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--line); }
   .task-item:last-child { border-bottom: none; }
   .muted { color: var(--muted); font-size: 12px; }
-  .bottom-wrap { position: fixed; bottom: 12px; left: 16px; right: 16px; z-index: 70; }
+
+  .bottom-wrap { position: fixed; bottom: 10px; left: 12px; right: 12px; z-index: 70; }
   .bottom-nav { background: var(--glass-strong); border: 1.5px solid var(--border); border-radius: 26px; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14); display: flex; justify-content: space-around; padding: 6px 4px; }
   .nav-item { background: none; border: none; color: #475569; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; padding: 6px 4px; border-radius: 18px; cursor: pointer; }
   .nav-item span { font-size: 20px; }
   .nav-item.active { background: linear-gradient(180deg, #60a5fa, #2563eb); color: #fff; }
-  #toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; display: none; }
+  #toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; display: none; }
 </style>
 </head>
 <body>
 <div class="top-wrap">
   <div class="top-bar">
     <div class="header-pill">
-      <div class="header-left">
-        <button class="back-circle" type="button" onclick="handleBack()">←</button>
-        <div class="brand-logo">SPACE<span>X</span> 🚀</div>
-      </div>
-      <div class="muted" style="font-weight:700;" onclick="switchPage('profile')">TAN &gt;</div>
+      <button class="back-btn" type="button" onclick="handleBack()">←</button>
+      <div class="brand-title">SPACEX 🚀</div>
     </div>
     <button class="dots-btn" type="button" onclick="toggleMenu(event)">•••</button>
   </div>
@@ -195,49 +183,47 @@
 
 <div class="balance-row">
   <div class="bal-pill" onclick="setMode('coin')">
-    <div class="bal-left"><div class="coin-ico">🪙</div><span id="coins">12,450</span></div>
+    <div class="bal-left"><div class="coin-ico">🪙</div><span id="coins">11,450</span></div>
     <button class="plus-btn" type="button" onclick="event.stopPropagation(); tapCoin();">+</button>
   </div>
   <div class="bal-pill" onclick="setMode('star')">
-    <div class="bal-left"><span style="color:#f59e0b;font-size:18px;">★</span><span id="stars">2,340</span></div>
-    <span style="color:#64748b;font-weight:800;">&gt;</span>
+    <div class="bal-left"><span class="star-ico">★</span><span id="stars">2,340</span></div>
+    <button class="plus-btn" type="button" onclick="event.stopPropagation(); tapStar();">+</button>
   </div>
 </div>
 <div id="toast"></div>
 
 <div id="page-home" class="page active">
+  <div class="user-handle-line" onclick="switchPage('profile')">
+    <span class="handle-badge">R</span>
+    <span>username 21</span>
+  </div>
+
   <div class="stage-wrap" id="stage-wrap">
-    <div class="stage-pointer"></div>
     <div class="stage-track" id="stage-track"></div>
   </div>
 
-  <div class="claim-bar" id="claim-bar">
-    <div><div style="font-size:13px;font-weight:900;" id="claim-title">Highlighted!</div><div class="muted">Tap Claim to resume</div></div>
-    <button class="btn btn-green btn-sm" type="button" onclick="claimWonItem()">Claim</button>
-  </div>
+  <div class="home-pad">
+    <div class="claim-bar" id="claim-bar">
+      <div><div style="font-size:13px;font-weight:900;" id="claim-title">Highlighted!</div><div class="muted">Tap Claim to resume</div></div>
+      <button class="btn btn-green btn-sm" type="button" onclick="claimWonItem()">Claim</button>
+    </div>
 
-  <button class="unwrap-btn" id="unwrap-btn" type="button" onclick="startUnwrap()">
-    <span id="unwrap-text">Unwrap for 500</span>
-    <span id="unwrap-ico">🪙</span>
-  </button>
-
-  <div class="controls-row">
-    <button class="boost-pill" type="button" onclick="useBoostBox()">
-      <span>Boost Box</span>
-      <span class="boost-count" id="boost-count">1 ⌄</span>
+    <button class="unwrap-btn" id="unwrap-btn" type="button" onclick="startUnwrap()">
+      <span id="unwrap-text">Unwrap for 500</span>
+      <span class="coin-ico" id="unwrap-ico" style="width:26px;height:26px;font-size:14px;">🪙</span>
     </button>
-    <div class="switch-pill" onclick="toggleMode()">
-      <div class="switch-side on-coin" id="side-coin" onclick="event.stopPropagation(); setMode('coin')">🪙</div>
-      <div class="switch-side" id="side-star" onclick="event.stopPropagation(); setMode('star')">★</div>
-    </div>
-  </div>
 
-  <div class="luck-card">
-    <div class="luck-top">
-      <div class="luck-text">🍀 <span id="luck-left">18</span> opens to a lucky one</div>
-      <button class="more-luck-btn" type="button" onclick="switchPage('tasks')">More luck</button>
+    <div class="controls-row">
+      <button class="boost-pill" type="button" onclick="useBoostBox()">
+        <span>Boost Box</span>
+        <span class="boost-count" id="boost-count">1 v</span>
+      </button>
+      <div class="switch-pill" onclick="toggleMode()">
+        <div class="switch-side on-coin" id="side-coin" onclick="event.stopPropagation(); setMode('coin')">🪙</div>
+        <div class="switch-side" id="side-star" onclick="event.stopPropagation(); setMode('star')">★</div>
+      </div>
     </div>
-    <div class="luck-bar"><div class="luck-fill" id="luck-fill"></div></div>
   </div>
 </div>
 
@@ -274,7 +260,7 @@
 </div>
 <div id="page-market" class="page"><div class="rewards-grid" id="market-rewards"></div></div>
 <div id="page-profile" class="page">
-  <div class="glass-card" style="text-align:center;"><div style="font-size:48px;">👨‍🚀</div><div style="font-size:18px;font-weight:900;">TAN</div><div class="muted">Level 12 Explorer</div></div>
+  <div class="glass-card" style="text-align:center;"><div style="font-size:48px;">👨‍🚀</div><div style="font-size:18px;font-weight:900;">username 21</div><div class="muted">@official_raviraaz</div></div>
   <div class="glass-card"><div id="owned-list" class="muted">No rewards claimed yet.</div></div>
 </div>
 
@@ -290,36 +276,34 @@
 <script>
   const ITEMS = [
     { id: 'w1', name: 'Holiday Wreath', icon: '🎄', price: 15000 },
-    { id: 'r1', name: 'iPhone 16 Pro', icon: '📱', price: 50000 },
-    { id: 'r2', name: 'AirPods Max', icon: '🎧', price: 25000 },
-    { id: 'r3', name: 'SpaceX Card', icon: '💳', price: 15000 },
-    { id: 'r4', name: 'PS5 Controller', icon: '🎮', price: 30000 }
+    { id: 'p1', name: 'iPhone 16 Pro', icon: '📱', price: 50000 },
+    { id: 'a1', name: 'AirPods Max', icon: '🎧', price: 25000 },
+    { id: 'c1', name: 'PS5 Controller', icon: '🎮', price: 30000 }
   ];
   const TASKS = [
-    { id: 't1', title: 'Follow on Instagram', reward: 300, url: 'https://instagram.com' },
+    { id: 't1', title: 'Follow on Instagram', reward: 300, url: 'https://instagram.com/official_raviraaz' },
     { id: 't2', title: 'Subscribe on YouTube', reward: 500, url: 'https://youtube.com' },
     { id: 't3', title: 'Join Telegram Channel', reward: 400, url: 'https://t.me' }
   ];
   const COST = { coin: 500, star: 7 };
 
-  let state = JSON.parse(localStorage.getItem('spacex_ui_v5')) || {
-    coins: 12450, stars: 2340, owned: [], doneTasks: [],
-    mode: 'coin', reverseSlide: false, boosts: 1, luckOpens: 18
+  let state = JSON.parse(localStorage.getItem('spacex_ui_v6')) || {
+    coins: 11450, stars: 2340, owned: [], doneTasks: [],
+    mode: 'coin', reverseSlide: false, boosts: 1
   };
   let navHistory = ['home'];
-  let trackX = 0, speed = 0.6, spinning = false, waitingClaim = false, wonItem = null;
+  let trackX = 0, speed = 0.65, spinning = false, waitingClaim = false, wonItem = null;
 
   function save() {
-    localStorage.setItem('spacex_ui_v5', JSON.stringify(state));
+    localStorage.setItem('spacex_ui_v6', JSON.stringify(state));
     document.getElementById('coins').textContent = state.coins.toLocaleString();
     document.getElementById('stars').textContent = state.stars.toLocaleString();
-    document.getElementById('boost-count').textContent = `${state.boosts} ⌄`;
-    const left = Math.max(1, state.luckOpens);
-    document.getElementById('luck-left').textContent = left;
-    document.getElementById('luck-fill').style.width = `${Math.max(10, Math.min(100, ((20 - left) / 20) * 100))}%`;
+    document.getElementById('boost-count').textContent = `${state.boosts} v`;
     const isStar = state.mode === 'star';
     document.getElementById('unwrap-text').textContent = waitingClaim ? 'Claim Above' : (spinning ? 'Unwrapping...' : `Unwrap for ${COST[state.mode]}`);
-    document.getElementById('unwrap-ico').textContent = isStar ? '★' : '🪙';
+    const ico = document.getElementById('unwrap-ico');
+    ico.textContent = isStar ? '★' : '🪙';
+    ico.style.background = isStar ? '#fef08a' : 'radial-gradient(circle at 30% 30%, #fef08a, #eab308)';
     document.getElementById('unwrap-btn').disabled = spinning || waitingClaim;
     document.getElementById('side-coin').classList.toggle('on-coin', !isStar);
     document.getElementById('side-star').classList.toggle('on-star', isStar);
@@ -341,11 +325,12 @@
   }
   function handleBack() { if (navHistory.length > 1) { navHistory.pop(); switchPage(navHistory[navHistory.length - 1], false); } }
   function tapCoin() { state.coins += 50; save(); showToast('+50 Coins'); }
+  function tapStar() { state.stars += 10; save(); showToast('+10 Stars'); }
 
   function renderStageAndMarket() {
     const loop = [...ITEMS, ...ITEMS, ...ITEMS, ...ITEMS];
     document.getElementById('stage-track').innerHTML = loop.map(it => `<div class="stage-item" data-id="${it.id}"><div class="stage-emoji">${it.icon}</div><div class="stage-label">${it.name}</div></div>`).join('');
-    document.getElementById('market-rewards').innerHTML = ITEMS.map(it => `<div class="reward-card"><div class="reward-art">${it.icon}</div><div style="font-weight:800;font-size:13px;">${it.name}</div><div class="muted" style="margin:4px 0 8px;">🪙 ${it.price.toLocaleString()}</div><button class="btn btn-sm" style="width:100%;" onclick="buyDirect('${it.id}')">Buy</button></div>`).join('');
+    document.getElementById('market-rewards').innerHTML = ITEMS.map(it => `<div class="reward-card"><div style="font-size:56px;">${it.icon}</div><div style="font-weight:800;font-size:14px;margin:6px 0;">${it.name}</div><div class="muted" style="margin-bottom:8px;">🪙 ${it.price.toLocaleString()}</div><button class="btn btn-sm" style="width:100%;" onclick="buyDirect('${it.id}')">Buy</button></div>`).join('');
   }
   function animateStage() {
     const track = document.getElementById('stage-track');
@@ -365,7 +350,6 @@
     if (state.mode === 'coin' && state.coins < cost) return showToast('Not enough coins!');
     if (state.mode === 'star' && state.stars < cost) return showToast('Not enough stars!');
     if (state.mode === 'coin') state.coins -= cost; else state.stars -= cost;
-    state.luckOpens = state.luckOpens <= 1 ? 18 : state.luckOpens - 1;
     clearStageHighlight(); document.getElementById('claim-bar').classList.remove('show');
     spinning = true; speed = 17; save();
     const timer = setInterval(() => {
@@ -392,7 +376,7 @@
   function claimWonItem() {
     if (!wonItem) return;
     state.owned.push(wonItem); showToast(`Claimed ${wonItem.name}!`);
-    wonItem = null; waitingClaim = false; speed = 0.6;
+    wonItem = null; waitingClaim = false; speed = 0.65;
     clearStageHighlight(); document.getElementById('claim-bar').classList.remove('show'); save();
   }
   function useBoostBox() {
@@ -454,17 +438,17 @@
   }
   function completeTask(id, reward, url) {
     if (state.doneTasks.includes(id)) return;
-    window.open(url, '_blank'); state.doneTasks.push(id); state.coins += reward; state.luckOpens = Math.max(1, state.luckOpens - 3);
-    save(); renderTasks(); showToast('+' + reward + ' & +Luck');
+    window.open(url, '_blank'); state.doneTasks.push(id); state.coins += reward;
+    save(); renderTasks(); showToast('+' + reward);
   }
   function inviteFriend() {
     if (navigator.share) navigator.share({ title: 'SpaceX Mini App', url: location.href });
     else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); showToast('Link copied!'); }
   }
   function resetProgress() {
-    localStorage.removeItem('spacex_ui_v5');
-    state = { coins: 12450, stars: 2340, owned: [], doneTasks: [], mode: 'coin', reverseSlide: false, boosts: 1, luckOpens: 18 };
-    waitingClaim = false; spinning = false; speed = 0.6; clearStageHighlight();
+    localStorage.removeItem('spacex_ui_v6');
+    state = { coins: 11450, stars: 2340, owned: [], doneTasks: [], mode: 'coin', reverseSlide: false, boosts: 1 };
+    waitingClaim = false; spinning = false; speed = 0.65; clearStageHighlight();
     document.getElementById('claim-bar').classList.remove('show'); save(); renderTasks(); showToast('Reset done');
   }
   renderStageAndMarket(); renderTasks(); save(); animateStage();
