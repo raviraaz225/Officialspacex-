@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SpaceX Mini App</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --card: #151a24;
+    --card-border: #232a3b;
+    --accent: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.3);
+    --green: #10b981;
+    --gold: #f59e0b;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; overflow-x: hidden; }
+  .top-header {
+    position: sticky; top: 10px; z-index: 50;
+    margin: 10px 12px 14px; padding: 10px 14px;
+    background: rgba(21, 26, 36, 0.88); backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border); border-radius: 999px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .balance-pill { background: #0f172a; border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--gold); }
+  .page { display: none; padding: 0 14px; }
+  .page.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .section-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .btn { border: none; border-radius: 12px; padding: 11px 16px; font-weight: 600; font-size: 14px; cursor: pointer; color: #fff; background: var(--accent); }
+  .btn-green { background: var(--green); }
+  .btn-red { background: var(--red); }
+  .btn-dark { background: #1e293b; border: 1px solid var(--card-border); }
+  .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+  .hero { text-align: center; padding: 24px 16px; }
+  .coin-btn {
+    width: 150px; height: 150px; border-radius: 50%; margin: 16px auto;
+    background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8 70%, #0f172a);
+    display: flex; align-items: center; justify-content: center; font-size: 48px; cursor: pointer;
+  }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .stat-box { background: #0f172a; border: 1px solid var(--card-border); border-radius: 12px; padding: 10px; text-align: center; }
+  .game-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .game-tabs button { flex: 1; }
+  .game-panel { display: none; }
+  .game-panel.active { display: block; }
+  .crash-display { font-size: 38px; font-weight: 800; text-align: center; padding: 24px 0; color: var(--green); }
+  .bet-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--card-border); background: #0f172a; color: #fff; margin-bottom: 10px; font-size: 14px; }
+  .ball-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .ball-btn { padding: 18px 8px; font-size: 18px; background: #0f172a; border: 1px solid var(--card-border); border-radius: 14px; color: #fff; cursor: pointer; }
+  .task-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--card-border); }
+  .task-item:last-child { border-bottom: none; }
+  .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gift-card { background: #0f172a; border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; text-align: center; }
+  .gift-icon { font-size: 36px; margin-bottom: 6px; }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: rgba(15, 23, 42, 0.95); border-top: 1px solid var(--card-border);
+    display: flex; justify-content: space-around; padding: 8px 6px 12px;
+  }
+  .nav-item { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+  .nav-item span { font-size: 20px; }
+  .nav-item.active { color: var(--accent); }
+  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid var(--accent); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; z-index: 100; display: none; }
+</style>
+</head>
+<body>
+<div class="top-header">
+  <div class="brand"><div class="brand-dot"></div>SpaceX Mini</div>
+  <div class="balance-pill">🪙 <span id="balance">1000</span></div>
+</div>
+<div id="toast"></div>
+
+<div id="page-home" class="page active">
+  <div class="card hero">
+    <div class="muted">Tap to Earn Coins</div>
+    <div class="coin-btn" onclick="tapCoin()">🚀</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="muted">Tap Power</div><div style="font-weight:700; margin-top:2px;">+1 / tap</div></div>
+      <div class="stat-box"><div class="muted">Gifts Owned</div><div style="font-weight:700; margin-top:2px;" id="home-gifts">0</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-games" class="page">
+  <div class="game-tabs">
+    <button class="btn btn-sm" id="gtab-crash" onclick="switchGame('crash')">Crash</button>
+    <button class="btn btn-sm btn-dark" id="gtab-rolls" onclick="switchGame('rolls')">Rolls</button>
+    <button class="btn btn-sm btn-dark" id="gtab-balls" onclick="switchGame('balls')">Balls</button>
+  </div>
+  <div id="game-crash" class="card game-panel active">
+    <div class="section-title">🚀 Rocket Crash</div>
+    <div class="crash-display" id="crash-mult">1.00x</div>
+    <input type="number" id="crash-bet" class="bet-input" value="100" min="10">
+    <button class="btn btn-green" style="width:100%;" id="crash-btn" onclick="toggleCrash()">Start Game</button>
+  </div>
+  <div id="game-rolls" class="card game-panel">
+    <div class="section-title">🎲 Lucky Rolls</div>
+    <div class="crash-display" id="roll-result" style="color:var(--gold);">🎲</div>
+    <input type="number" id="roll-bet" class="bet-input" value="100" min="10">
+    <button class="btn" style="width:100%;" onclick="playRoll()">Roll Dice</button>
+  </div>
+  <div id="game-balls" class="card game-panel">
+    <div class="section-title">🔮 Pick a Ball</div>
+    <input type="number" id="ball-bet" class="bet-input" value="100" min="10">
+    <div class="ball-grid">
+      <button class="ball-btn" onclick="playBall(0)">🔴</button>
+      <button class="ball-btn" onclick="playBall(1)">🔵</button>
+      <button class="ball-btn" onclick="playBall(2)">🟢</button>
+    </div>
+    <div id="ball-msg" class="muted" style="text-align:center;"></div>
+  </div>
+</div>
+
+<div id="page-tasks" class="page">
+  <div class="card">
+    <div class="section-title">Invite Friends</div>
+    <button class="btn btn-green" style="width:100%;" onclick="inviteFriend()">📤 Share Invite Link</button>
+  </div>
+  <div class="card"><div class="section-title">Social Tasks</div><div id="task-list"></div></div>
+</div>
+
+<div id="page-market" class="page">
+  <div class="card"><div class="section-title">Gift Market</div><div class="gift-grid" id="market-grid"></div></div>
+</div>
+
+<div id="page-profile" class="page">
+  <div class="card" style="text-align:center;"><div style="font-size:48px;">👨‍🚀</div><div style="font-size:18px; font-weight:700;">SpaceX Player</div><div class="muted">@raviraaz225</div></div>
+  <div class="card"><div class="section-title">My Gift Collection</div><div id="profile-gifts" class="muted">No gifts owned yet.</div></div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="switchPage('home', this)"><span>🏠</span>Home</button>
+  <button class="nav-item" onclick="switchPage('games', this)"><span>🎮</span>Games</button>
+  <button class="nav-item" onclick="switchPage('tasks', this)"><span>📋</span>Tasks</button>
+  <button class="nav-item" onclick="switchPage('market', this)"><span>🛍️</span>Market</button>
+  <button class="nav-item" onclick="switchPage('profile', this)"><span>👤</span>Profile</button>
+</div>
+
+<script>
+  let state = JSON.parse(localStorage.getItem('spacex_mini_v1')) || { balance: 1000, gifts: [], doneTasks: [] };
+  const TASKS = [
+    { id: 't1', title: 'Follow on Instagram', reward: 300, url: 'https://instagram.com' },
+    { id: 't2', title: 'Subscribe on YouTube', reward: 500, url: 'https://youtube.com' },
+    { id: 't3', title: 'Join Telegram Channel', reward: 400, url: 'https://t.me' }
+  ];
+  const GIFTS = [
+    { id: 'g1', name: 'Star Badge', icon: '⭐', price: 500 },
+    { id: 'g2', name: 'Mini Rocket', icon: '🚀', price: 1200 },
+    { id: 'g3', name: 'Alien Pet', icon: '👽', price: 2500 },
+    { id: 'g4', name: 'Golden Crown', icon: '👑', price: 5000 }
+  ];
+  function save() {
+    localStorage.setItem('spacex_mini_v1', JSON.stringify(state));
+    document.getElementById('balance').textContent = state.balance;
+    document.getElementById('home-gifts').textContent = state.gifts.length;
+    renderProfileGifts();
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2000);
+  }
+  function switchPage(pageId, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function tapCoin() { state.balance += 1; save(); }
+  function switchGame(g) {
+    document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('game-' + g).classList.add('active');
+    ['crash','rolls','balls'].forEach(id => document.getElementById('gtab-' + id).classList.toggle('btn-dark', id !== g));
+  }
+  let crashRunning = false, crashTimer = null, crashMult = 1.0, crashTarget = 1.0, crashBetVal = 0;
+  function toggleCrash() {
+    const btn = document.getElementById('crash-btn'), disp = document.getElementById('crash-mult');
+    if (!crashRunning) {
+      crashBetVal = parseInt(document.getElementById('crash-bet').value) || 0;
+      if (crashBetVal < 10 || crashBetVal > state.balance) return showToast('Invalid bet!');
+      state.balance -= crashBetVal; save();
+      crashRunning = true; crashMult = 1.0; crashTarget = +(1.1 + Math.random() * 3.5).toFixed(2);
+      btn.textContent = 'Cash Out'; btn.className = 'btn btn-red'; disp.style.color = 'var(--green)';
+      crashTimer = setInterval(() => {
+        crashMult = +(crashMult + 0.05).toFixed(2); disp.textContent = crashMult.toFixed(2) + 'x';
+        if (crashMult >= crashTarget) {
+          clearInterval(crashTimer); crashRunning = false; disp.style.color = 'var(--red)'; disp.textContent = 'BOOM! ' + crashMult.toFixed(2) + 'x';
+          btn.textContent = 'Start Game'; btn.className = 'btn btn-green'; showToast('Crashed!');
+        }
+      }, 120);
+    } else {
+      clearInterval(crashTimer); crashRunning = false;
+      const win = Math.floor(crashBetVal * crashMult); state.balance += win; save();
+      btn.textContent = 'Start Game'; btn.className = 'btn btn-green'; showToast('Won +' + win);
+    }
+  }
+  function playRoll() {
+    const bet = parseInt(document.getElementById('roll-bet').value) || 0;
+    if (bet < 10 || bet > state.balance) return showToast('Invalid bet!');
+    state.balance -= bet;
+    const num = Math.floor(Math.random() * 6) + 1;
+    document.getElementById('roll-result').textContent = '🎲 ' + num;
+    if (num >= 4) { const win = bet * 2; state.balance += win; showToast('Won +' + win); } else showToast('Lost ' + bet);
+    save();
+  }
+  function playBall(choice) {
+    const bet = parseInt(document.getElementById('ball-bet').value) || 0;
+    if (bet < 10 || bet > state.balance) return showToast('Invalid bet!');
+    state.balance -= bet;
+    if (choice === Math.floor(Math.random() * 3)) { const win = Math.floor(bet * 2.5); state.balance += win; document.getElementById('ball-msg').textContent = 'Won +' + win; }
+    else document.getElementById('ball-msg').textContent = 'Wrong ball!';
+    save();
+  }
+  function renderTasks() {
+    document.getElementById('task-list').innerHTML = TASKS.map(t => {
+      const done = state.doneTasks.includes(t.id);
+      return `<div class="task-item"><div><div style="font-weight:600; font-size:14px;">${t.title}</div><div class="muted">+${t.reward} coins</div></div><button class="btn btn-sm ${done ? 'btn-dark' : 'btn-green'}" ${done ? 'disabled' : ''} onclick="completeTask('${t.id}', ${t.reward}, '${t.url}')">${done ? 'Done' : 'Claim'}</button></div>`;
+    }).join('');
+  }
+  function completeTask(id, reward, url) {
+    if (state.doneTasks.includes(id)) return;
+    window.open(url, '_blank'); state.doneTasks.push(id); state.balance += reward; save(); renderTasks(); showToast('+' + reward);
+  }
+  function inviteFriend() {
+    if (navigator.share) navigator.share({ title: 'SpaceX Mini App', url: location.href });
+    else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); showToast('Link copied!'); }
+  }
+  function renderMarket() {
+    document.getElementById('market-grid').innerHTML = GIFTS.map(g => `<div class="gift-card"><div class="gift-icon">${g.icon}</div><div style="font-weight:600; font-size:13px;">${g.name}</div><div class="muted" style="margin:4px 0 8px;">🪙 ${g.price}</div><button class="btn btn-sm" style="width:100%;" onclick="buyGift('${g.id}')">Buy</button></div>`).join('');
+  }
+  function buyGift(id) {
+    const g = GIFTS.find(x => x.id === id);
+    if (!g || state.balance < g.price) return showToast('Not enough coins!');
+    state.balance -= g.price; state.gifts.push(g); save(); showToast('Bought ' + g.name);
+  }
+  function renderProfileGifts() {
+    const el = document.getElementById('profile-gifts');
+    if (!state.gifts.length) return el.innerHTML = 'No gifts owned yet.';
+    el.innerHTML = '<div class="gift-grid">' + state.gifts.map(g => `<div class="gift-card"><div class="gift-icon">${g.icon}</div><div style="font-weight:600; font-size:13px;">${g.name}</div></div>`).join('') + '</div>';
+  }
+  save(); renderTasks(); renderMarket();
+</script>
+</body>
+</html>
