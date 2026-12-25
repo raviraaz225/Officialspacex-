@@ -56,7 +56,7 @@
   .menu-item { width: 100%; background: none; border: none; text-align: left; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; }
   .menu-item.danger { color: var(--red); }
 
-  /* Coins Display Outside Main Box */
+  /* Balances Outside Box */
   .balance-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; padding: 12px 12px 6px; }
   .bal-pill {
     height: 44px; padding: 0 12px; border-radius: 999px;
@@ -69,26 +69,76 @@
 
   .page { display: none; padding: 6px 12px 12px; }
   .page.active { display: block; }
-  .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 8px 2px 10px; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 8px 2px 10px; gap: 8px; }
   .sec-title { font-size: 17px; font-weight: 800; }
   .see-all { background: none; border: none; color: #334155; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+  /* Sliding Rewards Marquee */
+  .marquee-wrap { overflow: hidden; width: 100%; padding: 4px 0 8px; }
+  .marquee-track {
+    display: flex; gap: 12px; width: max-content;
+    animation: slideLeft 18s linear infinite;
+  }
+  .marquee-track.reverse { animation-name: slideRight; }
+  .marquee-wrap:hover .marquee-track, .marquee-wrap:active .marquee-track { animation-play-state: paused; }
+  @keyframes slideLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes slideRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+  .reward-card {
+    width: 176px; flex-shrink: 0;
+    background: var(--glass); border: 1.5px solid var(--border);
+    border-radius: 20px; padding: 12px; box-shadow: var(--shadow);
+  }
   .rewards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .reward-card { background: var(--glass); border: 1.5px solid var(--border); border-radius: 20px; padding: 12px; box-shadow: var(--shadow); }
-  .reward-art { height: 96px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(219,234,254,0.65)); display: flex; align-items: center; justify-content: center; font-size: 48px; margin-bottom: 10px; }
+  .rewards-grid .reward-card { width: auto; }
+  .reward-art { height: 92px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(219,234,254,0.65)); display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 10px; }
   .reward-name { font-size: 13px; font-weight: 800; }
   .reward-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
   .reward-price { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 800; color: #334155; }
-  .action-row { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 12px; margin-top: 14px; }
+
+  /* Spin Cost Orb + Coin/Star Switch Button */
+  .action-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 14px; align-items: center; }
   .spin-wrap { display: flex; align-items: center; justify-content: center; }
   .spin-orb {
-    width: 152px; height: 152px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 28%, rgba(255,255,255,0.92), rgba(147,197,253,0.55) 45%, rgba(59,130,246,0.35) 75%, transparent 100%);
-    border: 5px solid rgba(253, 224, 71, 0.85); box-shadow: 0 0 0 6px rgba(255,255,255,0.55), 0 14px 30px rgba(37, 99, 235, 0.25);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 154px; height: 154px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, rgba(255,255,255,0.94), rgba(147,197,253,0.58) 48%, rgba(59,130,246,0.35) 78%, transparent 100%);
+    border: 5px solid rgba(253, 224, 71, 0.9);
+    box-shadow: 0 0 0 6px rgba(255,255,255,0.58), 0 14px 30px rgba(37, 99, 235, 0.25);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .spin-label { font-size: 22px; font-weight: 900; color: #1d4ed8; }
-  .daily-card { background: var(--glass); border: 1.5px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); padding: 14px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-align: center; }
-  .daily-badge { background: #fff; border: 1px solid #e2e8f0; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 800; }
+  .spin-orb.star-mode {
+    border-color: rgba(245, 158, 11, 0.95);
+    box-shadow: 0 0 0 6px rgba(254, 243, 199, 0.75), 0 14px 30px rgba(245, 158, 11, 0.3);
+  }
+  .spin-cost-ico { font-size: 38px; line-height: 1; }
+  .spin-cost-val { font-size: 20px; font-weight: 900; color: #0f172a; }
+  .spin-cost-sub { font-size: 11px; font-weight: 800; color: #334155; }
+
+  .mode-switch-card {
+    background: var(--glass); border: 1.5px solid var(--border); border-radius: 22px;
+    box-shadow: var(--shadow); padding: 14px 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center;
+  }
+  .dual-pill-btn {
+    width: 100%; height: 48px; border-radius: 999px; padding: 4px;
+    background: rgba(255,255,255,0.85); border: 1.5px solid var(--line);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; cursor: pointer;
+  }
+  .dual-half {
+    border-radius: 999px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; transition: all 0.2s ease;
+  }
+  .dual-half.active-coin { background: linear-gradient(135deg, #fde047, #eab308); color: #0f172a; box-shadow: 0 4px 10px rgba(234,179,8,0.35); }
+  .dual-half.active-star { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #fff; box-shadow: 0 4px 10px rgba(245,158,11,0.35); }
+  .daily-badge { background: #fff; border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800; cursor: pointer; }
+
   .glass-card { background: var(--glass); border: 1.5px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
   .btn { border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff; background: var(--blue); }
   .btn-green { background: var(--green); }
@@ -128,17 +178,18 @@
   </div>
   <div class="menu-popover" id="menu-popover">
     <button class="menu-item" onclick="inviteFriend(); closeMenu();">📤 Share App</button>
+    <button class="menu-item" onclick="toggleSlideDir(); closeMenu();">↔️ Flip Slide Dir</button>
     <button class="menu-item" onclick="location.reload();">🔄 Reload</button>
     <button class="menu-item danger" onclick="resetProgress(); closeMenu();">🗑️ Reset Data</button>
   </div>
 </div>
 
 <div class="balance-row">
-  <div class="bal-pill">
-    <div class="bal-left"><div class="coin-ico">★</div><span id="coins">12,450</span></div>
-    <button class="plus-btn" onclick="tapCoin()">+</button>
+  <div class="bal-pill" onclick="setSpinCurrency('coin')">
+    <div class="bal-left"><div class="coin-ico">🪙</div><span id="coins">12,450</span></div>
+    <button class="plus-btn" type="button" onclick="event.stopPropagation(); tapCoin();">+</button>
   </div>
-  <div class="bal-pill" onclick="switchPage('tasks')">
+  <div class="bal-pill" onclick="setSpinCurrency('star')">
     <div class="bal-left"><span style="color:#f59e0b;font-size:18px;">★</span><span id="stars">2,340</span></div>
     <span style="color:#64748b;font-weight:800;">&gt;</span>
   </div>
@@ -146,11 +197,30 @@
 <div id="toast"></div>
 
 <div id="page-home" class="page active">
-  <div class="sec-head"><div class="sec-title">Rewards</div><button class="see-all" onclick="switchPage('market')">See All &gt;</button></div>
-  <div class="rewards-grid" id="home-rewards"></div>
+  <div class="sec-head">
+    <div class="sec-title">Rewards</div>
+    <button class="see-all" onclick="switchPage('market')">See All &gt;</button>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="home-rewards-track"></div>
+  </div>
+
   <div class="action-row">
-    <div class="spin-wrap"><div class="spin-orb" id="spin-orb" onclick="spinWheel()"><div style="font-size:44px;">🪙</div><div class="spin-label">SPIN</div></div></div>
-    <div class="daily-card" onclick="claimDaily()"><div style="font-size:50px;color:#f59e0b;">★</div><div style="font-size:13px;font-weight:800;">Daily Bonus</div><div class="daily-badge" id="daily-status">Free</div></div>
+    <div class="spin-wrap">
+      <div class="spin-orb" id="spin-orb" onclick="spinWheel()">
+        <div class="spin-cost-ico" id="spin-cost-ico">🪙</div>
+        <div class="spin-cost-val" id="spin-cost-val">500</div>
+        <div class="spin-cost-sub" id="spin-cost-sub">COIN SPIN</div>
+      </div>
+    </div>
+    <div class="mode-switch-card">
+      <div style="font-size:12px;font-weight:800;">Spin Currency</div>
+      <div class="dual-pill-btn" onclick="toggleSpinCurrency()">
+        <div class="dual-half active-coin" id="half-coin" onclick="event.stopPropagation(); setSpinCurrency('coin')">🪙</div>
+        <div class="dual-half" id="half-star" onclick="event.stopPropagation(); setSpinCurrency('star')">★</div>
+      </div>
+      <button class="daily-badge" type="button" onclick="claimDaily()" id="daily-status">Daily Free</button>
+    </div>
   </div>
 </div>
 
@@ -217,15 +287,48 @@
     { id: 't2', title: 'Subscribe on YouTube', reward: 500, url: 'https://youtube.com' },
     { id: 't3', title: 'Join Telegram Channel', reward: 400, url: 'https://t.me' }
   ];
-  let state = JSON.parse(localStorage.getItem('spacex_ui_v1')) || { coins: 12450, stars: 2340, owned: [], doneTasks: [], dailyClaimed: false, spinAngle: 0 };
+  const SPIN_COST = { coin: 500, star: 100 };
+
+  let state = JSON.parse(localStorage.getItem('spacex_ui_v2')) || {
+    coins: 12450, stars: 2340, owned: [], doneTasks: [], dailyClaimed: false,
+    spinAngle: 0, spinMode: 'coin', reverseSlide: false
+  };
   let navHistory = ['home'];
 
   function save() {
-    localStorage.setItem('spacex_ui_v1', JSON.stringify(state));
+    localStorage.setItem('spacex_ui_v2', JSON.stringify(state));
     document.getElementById('coins').textContent = state.coins.toLocaleString();
     document.getElementById('stars').textContent = state.stars.toLocaleString();
-    document.getElementById('daily-status').textContent = state.dailyClaimed ? 'Claimed' : 'Free';
+    document.getElementById('daily-status').textContent = state.dailyClaimed ? 'Claimed' : 'Daily Free';
+    syncSpinModeUI();
+    syncSlideDirUI();
     renderOwned();
+  }
+  function syncSpinModeUI() {
+    const isStar = state.spinMode === 'star';
+    const orb = document.getElementById('spin-orb');
+    orb.classList.toggle('star-mode', isStar);
+    document.getElementById('spin-cost-ico').textContent = isStar ? '★' : '🪙';
+    document.getElementById('spin-cost-val').textContent = SPIN_COST[state.spinMode].toLocaleString();
+    document.getElementById('spin-cost-sub').textContent = isStar ? 'STAR SPIN' : 'COIN SPIN';
+    document.getElementById('half-coin').classList.toggle('active-coin', !isStar);
+    document.getElementById('half-star').classList.toggle('active-star', isStar);
+  }
+  function setSpinCurrency(mode) {
+    state.spinMode = mode;
+    save();
+    showToast(mode === 'star' ? 'Switched to Star Spin' : 'Switched to Coin Spin');
+  }
+  function toggleSpinCurrency() {
+    setSpinCurrency(state.spinMode === 'coin' ? 'star' : 'coin');
+  }
+  function syncSlideDirUI() {
+    document.getElementById('home-rewards-track').classList.toggle('reverse', !!state.reverseSlide);
+  }
+  function toggleSlideDir() {
+    state.reverseSlide = !state.reverseSlide;
+    save();
+    showToast(state.reverseSlide ? 'Sliding Left → Right' : 'Sliding Right → Left');
   }
   function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2000); }
   function toggleMenu(e) { e.stopPropagation(); document.getElementById('menu-popover').classList.toggle('open'); }
@@ -243,8 +346,13 @@
     else showToast('Already on Home');
   }
   function tapCoin() { state.coins += 25; save(); showToast('+25 Coins'); }
-  function renderRewardGrid(id) {
-    document.getElementById(id).innerHTML = REWARDS.map(r => `<div class="reward-card"><div class="reward-art">${r.icon}</div><div class="reward-name">${r.name}</div><div class="reward-foot"><div class="reward-price"><div class="coin-ico" style="width:18px;height:18px;font-size:10px;">★</div>${r.price.toLocaleString()}</div><button class="plus-btn" onclick="buyReward('${r.id}')">+</button></div></div>`).join('');
+  function rewardCardHTML(r) {
+    return `<div class="reward-card"><div class="reward-art">${r.icon}</div><div class="reward-name">${r.name}</div><div class="reward-foot"><div class="reward-price"><div class="coin-ico" style="width:18px;height:18px;font-size:10px;">🪙</div>${r.price.toLocaleString()}</div><button class="plus-btn" type="button" onclick="buyReward('${r.id}')">+</button></div></div>`;
+  }
+  function renderRewards() {
+    const loopItems = [...REWARDS, ...REWARDS].map(rewardCardHTML).join('');
+    document.getElementById('home-rewards-track').innerHTML = loopItems;
+    document.getElementById('market-rewards').innerHTML = REWARDS.map(rewardCardHTML).join('');
   }
   function buyReward(id) {
     const r = REWARDS.find(x => x.id === id);
@@ -256,14 +364,25 @@
     el.innerHTML = state.owned.length ? state.owned.map(r => `<div class="task-item"><span>${r.icon} <b>${r.name}</b></span><span class="muted">Owned</span></div>`).join('') : 'No rewards claimed yet.';
   }
   function spinWheel() {
+    const mode = state.spinMode;
+    const cost = SPIN_COST[mode];
+    if (mode === 'coin' && state.coins < cost) return showToast('Not enough coins!');
+    if (mode === 'star' && state.stars < cost) return showToast('Not enough stars!');
+    if (mode === 'coin') state.coins -= cost; else state.stars -= cost;
     state.spinAngle += 720 + Math.floor(Math.random() * 180);
     document.getElementById('spin-orb').style.transform = `rotate(${state.spinAngle}deg)`;
-    const win = [100, 250, 500, 1000][Math.floor(Math.random() * 4)];
-    setTimeout(() => { state.coins += win; save(); showToast('SPIN +' + win); }, 550);
+    const win = mode === 'coin'
+      ? [250, 500, 1000, 2000][Math.floor(Math.random() * 4)]
+      : [50, 150, 250, 500][Math.floor(Math.random() * 4)];
+    setTimeout(() => {
+      if (mode === 'coin') state.coins += win; else state.stars += win;
+      save();
+      showToast(mode === 'coin' ? `Won +${win} Coins` : `Won +${win} Stars`);
+    }, 550);
   }
   function claimDaily() {
     if (state.dailyClaimed) return showToast('Already claimed!');
-    state.dailyClaimed = true; state.coins += 500; state.stars += 100; save(); showToast('Daily +500 Coins');
+    state.dailyClaimed = true; state.coins += 500; state.stars += 100; save(); showToast('Daily +500 Coins & +100 Stars');
   }
   function switchGame(g) {
     document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
@@ -317,11 +436,11 @@
     else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); showToast('Link copied!'); }
   }
   function resetProgress() {
-    localStorage.removeItem('spacex_ui_v1');
-    state = { coins: 12450, stars: 2340, owned: [], doneTasks: [], dailyClaimed: false, spinAngle: 0 };
+    localStorage.removeItem('spacex_ui_v2');
+    state = { coins: 12450, stars: 2340, owned: [], doneTasks: [], dailyClaimed: false, spinAngle: 0, spinMode: 'coin', reverseSlide: false };
     save(); renderTasks(); showToast('Reset done');
   }
-  renderRewardGrid('home-rewards'); renderRewardGrid('market-rewards'); renderTasks(); save();
+  renderRewards(); renderTasks(); save();
 </script>
 </body>
 </html>
