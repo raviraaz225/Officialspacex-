@@ -82,13 +82,23 @@
   .arena-crown { position:absolute; top:-18px; font-size:18px; }
   .arena-tag { margin-top:3px; background:rgba(15,23,42,0.82); color:#fff; font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; }
   .arena-meta-row { display:flex; justify-content:space-between; align-items:baseline; padding:12px 4px 8px; }
-  .arena-filter-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-  .tier-pair { display:flex; gap:6px; }
-  .dark-pill { background:#1a202c; color:#e2e8f0; border:1px solid #2f384a; border-radius:999px; padding:8px 12px; font-size:12px; font-weight:800; cursor:pointer; }
+
+  .arena-filter-bar { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; }
+  .gift-coin-pill { display:flex; align-items:center; background:#1c2536; border:1px solid #2e3b52; border-radius:999px; padding:3px; gap:2px; }
+  .gift-coin-pill button { width:34px; height:34px; border-radius:50%; border:none; background:none; color:#cbd5e1; font-size:15px; cursor:pointer; }
+  .gift-coin-pill button.active { background:#2563eb; color:#fff; }
+  .dark-pill { background:#1c2536; color:#e2e8f0; border:1px solid #2e3b52; border-radius:999px; padding:9px 14px; font-size:12px; font-weight:800; cursor:pointer; }
   .dark-pill.active { background:#2563eb; border-color:#60a5fa; color:#fff; }
-  .chips-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
-  .chip-btn { background:#1a202c; color:#e2e8f0; border:1px solid #2f384a; border-radius:999px; padding:10px 6px; font-size:12px; font-weight:800; cursor:pointer; }
-  .chip-btn.selected { background:#fbbf24; color:#0f172a; border-color:#fef08a; }
+  .tier-pair { display:flex; background:#1c2536; border:1px solid #2e3b52; border-radius:999px; padding:3px; }
+  .tier-pair button { background:none; border:none; color:#cbd5e1; font-size:12px; font-weight:800; padding:7px 11px; border-radius:999px; cursor:pointer; }
+  .tier-pair button.active { background:#2563eb; color:#fff; }
+
+  .chips-bar { display:grid; grid-template-columns:44px repeat(4,1fr) 44px; gap:6px; margin-bottom:10px; align-items:center; }
+  .icon-chip { height:46px; border-radius:999px; background:#1c2536; border:1px solid #2e3b52; color:#fff; font-size:16px; font-weight:900; cursor:pointer; }
+  .icon-chip.editing { background:#fbbf24; color:#0f172a; border-color:#fef08a; }
+  .chip-btn { height:46px; background:#1c2536; color:#e2e8f0; border:1px solid #2e3b52; border-radius:999px; padding:0 6px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .chip-btn.selected { background:#2563eb; color:#fff; border-color:#60a5fa; }
+  .chip-btn.edit-target { border:2px dashed #fbbf24; color:#fde68a; }
 
   .players-flow { margin-top:12px; background:#0f131b; border:1px solid #263042; border-radius:18px; padding:10px; max-height:240px; overflow-y:auto; }
   .players-flow-title { font-size:12px; font-weight:800; color:#94a3b8; margin-bottom:8px; display:flex; justify-content:space-between; }
@@ -183,18 +193,26 @@
       <div id="sub-solo" class="sub-panel"><div class="crash-display" id="solo-msg">🚀 Solo Drop</div><button class="btn" style="width:100%;" onclick="playSolo()">Open Solo Chest</button></div>
 
       <div class="arena-filter-bar">
-        <button class="dark-pill" type="button" id="fx-btn" onclick="toggleEffects()">✨ Effects</button>
+        <div class="gift-coin-pill">
+          <button type="button" id="mode-gift" onclick="showToast('Gift Mode')">🎁</button>
+          <button type="button" class="active" id="mode-coin" onclick="showToast('Coin Mode')">🪙</button>
+        </div>
+        <button class="dark-pill active" type="button" id="fx-btn" onclick="toggleEffects()">✨ Effects</button>
         <div class="tier-pair">
-          <button class="dark-pill active" id="tier-low" type="button" onclick="setTier('low')">≤50k</button>
-          <button class="dark-pill" id="tier-high" type="button" onclick="setTier('high')">50k+</button>
+          <button type="button" class="active" id="tier-low" onclick="setTier('low')">≤50k</button>
+          <button type="button" id="tier-high" onclick="setTier('high')">50k+</button>
         </div>
       </div>
-      <div class="chips-row">
-        <button class="chip-btn selected" onclick="pickChip(this,1000)">1k 🪙</button>
-        <button class="chip-btn" onclick="pickChip(this,5000)">5k 🪙</button>
-        <button class="chip-btn" onclick="pickChip(this,25000)">25k 🪙</button>
-        <button class="chip-btn" onclick="pickChip(this,'all')">All in</button>
+
+      <div class="chips-bar" id="chips-bar">
+        <button type="button" class="icon-chip" id="pencil-btn" onclick="toggleChipEdit()">✎</button>
+        <button type="button" class="chip-btn selected" data-idx="0" onclick="handleChipClick(0)"></button>
+        <button type="button" class="chip-btn" data-idx="1" onclick="handleChipClick(1)"></button>
+        <button type="button" class="chip-btn" data-idx="2" onclick="handleChipClick(2)"></button>
+        <button type="button" class="chip-btn" data-idx="3" onclick="handleChipClick(3)">All in</button>
+        <button type="button" class="icon-chip" onclick="resetChips()">↻</button>
       </div>
+
       <button class="btn btn-green" style="width:100%;" type="button" onclick="joinArena()">Join Arena (<span id="selected-bet-lbl">1,000</span> 🪙)</button>
 
       <div class="players-flow">
@@ -232,45 +250,71 @@
   const TASKS = [{ id:'t1', title:'Follow on Instagram', reward:300, url:'https://instagram.com/official_raviraaz' }, { id:'t2', title:'Subscribe on YouTube', reward:500, url:'https://youtube.com' }, { id:'t3', title:'Join Telegram Channel', reward:400, url:'https://t.me' }];
   const COST = { coin:500, star:7 };
   const COLORS = ['#dc2626','#eab308','#2563eb','#16a34a','#9333ea','#f97316'];
+  const DEFAULT_CHIPS = [1000, 5000, 25000, 'all'];
 
-  let state = JSON.parse(localStorage.getItem('spacex_ui_v13')) || {
+  let state = JSON.parse(localStorage.getItem('spacex_ui_v14')) || {
     coins:11450, stars:2340, owned:[], doneTasks:[], mode:'coin', reverseSlide:false, boosts:1, effects:true, tier:'low',
+    chips:[1000, 5000, 25000, 'all'], selectedChipIdx:0,
     players:[
       { name:'Player 1', avatar:'🤠', amount:60000, items:['🎄 Wreath','🪙 60k'], color:'#dc2626' },
       { name:'Player 2', avatar:'🎣', amount:50000, items:['🎧 Max','🪙 50k'], color:'#eab308' },
       { name:'Player 3', avatar:'🧑🏽‍💻', amount:40000, items:['🎮 PS5','🪙 40k'], color:'#2563eb' }
     ]
   };
-  let navHistory=['home'], trackX=0, speed=0.65, spinning=false, waitingClaim=false, wonItem=null, selectedChip=1000, ringAngle=0, winnerIdx=-1, crRun=false, crTimer=null, crMult=1.0, crTarget=1.0, crBet=0;
+  let navHistory=['home'], trackX=0, speed=0.65, spinning=false, waitingClaim=false, wonItem=null, editChipMode=false, ringAngle=0, winnerIdx=-1, crRun=false, crTimer=null, crMult=1.0, crTarget=1.0, crBet=0;
+
+  function fmtChip(v){ if(v==='all')return 'All in'; return v>=1000 ? `${(v/1000).toFixed(v%1000?1:0)}k 🪙` : `${v} 🪙`; }
+  function getBetAmount(){ const v = state.chips[state.selectedChipIdx]; return v==='all' ? state.coins : v; }
+  function renderChips(){
+    document.getElementById('pencil-btn').classList.toggle('editing', editChipMode);
+    document.querySelectorAll('.chip-btn').forEach((btn,idx)=>{
+      const val = state.chips[idx];
+      btn.textContent = fmtChip(val);
+      btn.classList.toggle('selected', idx === state.selectedChipIdx && !editChipMode);
+      btn.classList.toggle('edit-target', editChipMode);
+    });
+    document.getElementById('selected-bet-lbl').textContent = getBetAmount().toLocaleString();
+  }
+  function toggleChipEdit(){ editChipMode = !editChipMode; renderChips(); showToast(editChipMode ? 'Tap any chip to edit' : 'Edit OFF'); }
+  function handleChipClick(idx){
+    if(editChipMode){
+      const cur = state.chips[idx]==='all' ? 5000 : state.chips[idx];
+      const inp = prompt('Enter chip coins (e.g. 2000, 5000, 10000):', cur);
+      if(inp !== null){
+        const num = parseInt(inp.replace(/[^0-9]/g,''), 10);
+        if(num >= 10){ state.chips[idx] = num; state.selectedChipIdx = idx; showToast(`Chip updated: ${num.toLocaleString()}`); }
+      }
+      editChipMode = false; save(); return;
+    }
+    state.selectedChipIdx = idx; save();
+  }
+  function resetChips(){ state.chips = [...DEFAULT_CHIPS]; state.selectedChipIdx = 0; editChipMode = false; save(); showToast('Chips reset'); }
 
   function totalPot(){ return state.players.reduce((s,p)=>s+p.amount,0) || 1; }
   function renderArena(){
     const pot = totalPot();
     document.getElementById('arena-pot').textContent = pot.toLocaleString();
     document.getElementById('arena-players').textContent = state.players.length;
-    let acc = 0, grad = [];
+    let acc=0, grad=[];
     const sectors = state.players.map((p,i)=>{
       const pct = Math.max(1, (p.amount/pot)*100);
-      const start = acc, end = Math.min(100, acc + pct);
-      acc = end;
+      const start = acc, end = Math.min(100, acc+pct); acc = end;
       grad.push(`${p.color} ${start.toFixed(1)}% ${end.toFixed(1)}%`);
       return { ...p, i, start, end, pct };
     });
     document.getElementById('arena-stage').style.background = `conic-gradient(${grad.join(',')})`;
     document.getElementById('arena-pins').innerHTML = sectors.map((s,idx)=>{
-      const midDeg = ((s.start + s.end)/2/100)*360;
-      const rad = (midDeg - 90)*Math.PI/180;
-      const x = 50 + Math.cos(rad)*28, y = 50 + Math.sin(rad)*28;
-      const win = idx === winnerIdx;
+      const midDeg = ((s.start+s.end)/2/100)*360, rad=(midDeg-90)*Math.PI/180;
+      const x = 50+Math.cos(rad)*28, y = 50+Math.sin(rad)*28, win = idx===winnerIdx;
       return `<div class="arena-player-pin" style="left:${x}%;top:${y}%;"><div class="arena-avatar ${win?'winner':''}">${win?'<span class="arena-crown">👑</span>':''}${s.avatar}</div><div class="arena-tag">${s.name}</div></div>`;
     }).join('');
     document.getElementById('players-list').innerHTML = sectors.map((s,idx)=>{
-      const win = idx === winnerIdx;
+      const win = idx===winnerIdx;
       return `<div class="player-row ${win?'winner':''}"><div class="player-left"><span class="player-badge" style="background:${s.color};"></span><div style="min-width:0;"><div class="player-name">${s.name} ${win?'👑':''}</div><div class="player-items">${s.items.join(' • ')}</div></div></div><div class="player-right"><div class="player-amt">${s.amount.toLocaleString()} 🪙</div><div class="player-pct">${s.pct.toFixed(1)}% area</div></div></div>`;
     }).join('');
   }
   function save(){
-    localStorage.setItem('spacex_ui_v13', JSON.stringify(state));
+    localStorage.setItem('spacex_ui_v14', JSON.stringify(state));
     coins.textContent=state.coins.toLocaleString(); stars.textContent=state.stars.toLocaleString();
     document.getElementById('boost-count').textContent=`${state.boosts} v`;
     document.getElementById('fx-btn').classList.toggle('active', state.effects);
@@ -281,7 +325,7 @@
     const ico=document.getElementById('unwrap-ico'); ico.textContent=isStar?'★':'🪙'; ico.style.background=isStar?'#fef08a':'radial-gradient(circle at 30% 30%,#fef08a,#eab308)';
     document.getElementById('unwrap-btn').disabled=spinning||waitingClaim;
     document.getElementById('side-coin').classList.toggle('on-coin',!isStar); document.getElementById('side-star').classList.toggle('on-star',isStar);
-    syncBetLabel(); renderOwned(); renderArena();
+    renderChips(); renderOwned(); renderArena();
   }
   function setMode(m){if(!spinning){state.mode=m;save();}} function toggleMode(){setMode(state.mode==='coin'?'star':'coin');}
   function toggleSlideDir(){state.reverseSlide=!state.reverseSlide;save();}
@@ -304,7 +348,6 @@
   }
   function handleBack(){if(navHistory.length>1){navHistory.pop();switchPage(navHistory[navHistory.length-1],false);}}
   function tapCoin(){state.coins+=50;save();showToast('+50 Coins');} function tapStar(){state.stars+=10;save();showToast('+10 Stars');}
-
   function renderStageAndMarket(){
     const loop=[...ITEMS,...ITEMS,...ITEMS,...ITEMS];
     document.getElementById('stage-track').innerHTML=loop.map(it=>`<div class="stage-item" data-id="${it.id}"><div class="stage-emoji">${it.icon}</div><div class="stage-label">${it.name}</div></div>`).join('');
@@ -323,30 +366,23 @@
   function useBoostBox(){if(state.boosts<=0)return showToast('No Boost Box left!');state.boosts-=1;state.coins+=1000;state.stars+=25;save();showToast('+1000 Coins & +25 Stars!');}
   function buyDirect(id){const it=ITEMS.find(x=>x.id===id);if(!it||state.coins<it.price)return showToast('Not enough coins!');state.coins-=it.price;state.owned.push(it);save();showToast('Bought '+it.name);}
   function renderOwned(){const el=document.getElementById('owned-list');el.innerHTML=state.owned.length?state.owned.map(x=>`<div class="task-item"><span>${x.icon} <b>${x.name}</b></span><span class="muted">Owned</span></div>`).join(''):'No rewards claimed yet.';}
-
-  function getBetAmount(){return selectedChip==='all'?state.coins:selectedChip;}
-  function syncBetLabel(){document.getElementById('selected-bet-lbl').textContent=getBetAmount().toLocaleString();}
-  function pickChip(btn,val){selectedChip=val;document.querySelectorAll('.chip-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');syncBetLabel();}
   function joinArena(){
     const bet=getBetAmount();if(bet<=0||bet>state.coins)return showToast('Not enough coins!');
     state.coins-=bet;
-    const idx = state.players.length;
-    const item = ITEMS[idx % ITEMS.length];
-    state.players.push({ name:`Player ${idx+1}`, avatar:'🚀', amount:bet, items:[`${item.icon} ${item.name}`,`🪙 ${bet.toLocaleString()}`], color:COLORS[idx % COLORS.length] });
-    const pot = totalPot();
-    let acc=0, ranges = state.players.map((p,i)=>{ const pct=(p.amount/pot)*100; const r={i,start:acc,end:acc+pct}; acc+=pct; return r; });
-    const spinDelta = 720 + Math.floor(Math.random()*360);
-    ringAngle += spinDelta;
-    const ring = document.getElementById('arena-ring');
+    const idx=state.players.length, item=ITEMS[idx%ITEMS.length];
+    state.players.push({ name:`Player ${idx+1}`, avatar:'🚀', amount:bet, items:[`${item.icon} ${item.name}`,`🪙 ${bet.toLocaleString()}`], color:COLORS[idx%COLORS.length] });
+    const pot=totalPot(); let acc=0;
+    const ranges=state.players.map((p,i)=>{const pct=(p.amount/pot)*100;const r={i,start:acc,end:acc+pct};acc+=pct;return r;});
+    ringAngle += 720 + Math.floor(Math.random()*360);
+    const ring=document.getElementById('arena-ring');
     ring.style.transition = state.effects ? 'transform 1.4s cubic-bezier(0.16,0.92,0.22,1)' : 'none';
     ring.style.transform = `rotate(${ringAngle}deg)`;
-    const hitPct = ((ringAngle % 360) / 360) * 100;
-    const winRange = ranges.find(r=>hitPct>=r.start && hitPct<=r.end) || ranges[0];
-    winnerIdx = winRange.i;
+    const hitPct=((ringAngle%360)/360)*100;
+    winnerIdx=(ranges.find(r=>hitPct>=r.start&&hitPct<=r.end)||ranges[0]).i;
     setTimeout(()=>{
-      const w = state.players[winnerIdx];
-      document.getElementById('winner-banner').textContent = `Winner: ${w.name}`;
-      if(w.avatar==='🚀'){ state.coins += pot; showToast(`YOU WON ${pot.toLocaleString()} 🪙!`); }
+      const w=state.players[winnerIdx];
+      document.getElementById('winner-banner').textContent=`Winner: ${w.name}`;
+      if(w.avatar==='🚀'){state.coins+=pot;showToast(`YOU WON ${pot.toLocaleString()} 🪙!`);}
       else showToast(`${w.name} won (1%+ area)!`);
       save();
     }, state.effects ? 1420 : 120);
@@ -363,7 +399,7 @@
   function renderTasks(){document.getElementById('task-list').innerHTML=TASKS.map(t=>{const done=state.doneTasks.includes(t.id);return `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${t.title}</div><div class="muted">+${t.reward} coins</div></div><button class="btn btn-green" style="padding:7px 12px;" ${done?'disabled':''} onclick="completeTask('${t.id}',${t.reward},'${t.url}')">${done?'Done':'Claim'}</button></div>`;}).join('');}
   function completeTask(id,reward,url){if(state.doneTasks.includes(id))return;window.open(url,'_blank');state.doneTasks.push(id);state.coins+=reward;save();renderTasks();showToast('+'+reward);}
   function inviteFriend(){if(navigator.share)navigator.share({title:'SpaceX Mini App',url:location.href});else if(navigator.clipboard){navigator.clipboard.writeText(location.href);showToast('Link copied!');}}
-  function resetProgress(){localStorage.removeItem('spacex_ui_v13');location.reload();}
+  function resetProgress(){localStorage.removeItem('spacex_ui_v14');location.reload();}
   renderStageAndMarket();renderTasks();save();animateStage();
 </script>
 </body>
