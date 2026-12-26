@@ -65,7 +65,7 @@
   .claim-bar { display:none; margin-bottom:10px; padding:10px 14px; border-radius:18px; background:rgba(255,251,235,0.96); border:2px solid var(--gold); align-items:center; justify-content:space-between; gap:10px; }
   .claim-bar.show { display:flex; }
 
-  .arena-wrap { padding:8px 14px 14px; }
+  .arena-wrap { padding:8px 14px 18px; }
   .arena-top-stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
   .arena-stat-card { background:#171b24; color:#e2e8f0; border:1px solid #2b3242; border-radius:14px; padding:8px 10px; display:flex; flex-direction:column; gap:3px; }
   .arena-stat-lbl { font-size:9px; font-weight:800; color:#94a3b8; display:flex; justify-content:space-between; }
@@ -73,22 +73,38 @@
   .arena-box { background:#141821; color:#fff; border:1px solid #2a3140; border-radius:22px; padding:12px; }
   .arena-head { display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:800; margin-bottom:10px; }
   .live-pill { color:#22c55e; font-size:12px; font-weight:800; }
-  .arena-stage { position:relative; width:100%; aspect-ratio:1/1; border-radius:16px; overflow:hidden; background:conic-gradient(from 0deg,#dc2626 0deg 145deg,#6b0f14 145deg 215deg,#eab308 215deg 260deg,#dc2626 260deg 360deg); border:2px solid #2e3748; }
-  .arena-player { position:absolute; transform:translate(-50%,-50%); text-align:center; z-index:4; }
-  .arena-avatar { width:66px; height:66px; border-radius:50%; border:3px solid #fff; background:#1e293b; color:#fff; font-size:26px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(0,0,0,0.45); position:relative; }
-  .arena-crown { position:absolute; top:-18px; font-size:20px; }
-  .arena-tag { margin-top:4px; background:rgba(15,23,42,0.78); color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px; }
-  .arena-pointer { position:absolute; left:66%; top:71%; width:22px; height:22px; border-radius:50%; background:#fff; border:4px solid #fbbf24; box-shadow:0 0 14px #fff; z-index:6; transition:transform 0.6s cubic-bezier(0.2,0.9,0.25,1); }
+  .arena-stage { position:relative; width:100%; aspect-ratio:1/1; border-radius:16px; overflow:hidden; border:2px solid #2e3748; }
+  .arena-ring-wrap { position:absolute; inset:0; pointer-events:none; z-index:5; transition:transform 1.4s cubic-bezier(0.16,0.92,0.22,1); }
+  .arena-ring-dot { position:absolute; left:50%; top:14px; transform:translateX(-50%); width:24px; height:24px; border-radius:50%; background:#fff; border:4px solid #fbbf24; box-shadow:0 0 16px #fff; }
+  .arena-player-pin { position:absolute; transform:translate(-50%,-50%); text-align:center; z-index:4; }
+  .arena-avatar { width:58px; height:58px; border-radius:50%; border:3px solid #fff; background:#1e293b; color:#fff; font-size:22px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(0,0,0,0.45); position:relative; }
+  .arena-avatar.winner { border-color:#fbbf24; box-shadow:0 0 0 4px rgba(251,191,36,0.45); }
+  .arena-crown { position:absolute; top:-18px; font-size:18px; }
+  .arena-tag { margin-top:3px; background:rgba(15,23,42,0.82); color:#fff; font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; }
   .arena-meta-row { display:flex; justify-content:space-between; align-items:baseline; padding:12px 4px 8px; }
-  .arena-sub-pills { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
-  .dark-pill { background:#1a202c; color:#e2e8f0; border:1px solid #2f384a; border-radius:999px; padding:8px 13px; font-size:12px; font-weight:800; cursor:pointer; }
+  .arena-filter-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .tier-pair { display:flex; gap:6px; }
+  .dark-pill { background:#1a202c; color:#e2e8f0; border:1px solid #2f384a; border-radius:999px; padding:8px 12px; font-size:12px; font-weight:800; cursor:pointer; }
   .dark-pill.active { background:#2563eb; border-color:#60a5fa; color:#fff; }
   .chips-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
   .chip-btn { background:#1a202c; color:#e2e8f0; border:1px solid #2f384a; border-radius:999px; padding:10px 6px; font-size:12px; font-weight:800; cursor:pointer; }
   .chip-btn.selected { background:#fbbf24; color:#0f172a; border-color:#fef08a; }
+
+  .players-flow { margin-top:12px; background:#0f131b; border:1px solid #263042; border-radius:18px; padding:10px; max-height:240px; overflow-y:auto; }
+  .players-flow-title { font-size:12px; font-weight:800; color:#94a3b8; margin-bottom:8px; display:flex; justify-content:space-between; }
+  .player-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:12px; background:#171d29; border:1px solid #263145; margin-bottom:7px; }
+  .player-row:last-child { margin-bottom:0; }
+  .player-row.winner { border-color:#fbbf24; background:#231f14; }
+  .player-left { display:flex; align-items:center; gap:9px; min-width:0; }
+  .player-badge { width:14px; height:14px; border-radius:50%; flex-shrink:0; }
+  .player-name { font-size:13px; font-weight:900; color:#fff; }
+  .player-items { font-size:11px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .player-right { text-align:right; flex-shrink:0; }
+  .player-amt { font-size:12px; font-weight:900; color:#fbbf24; }
+  .player-pct { font-size:10px; color:#94a3b8; font-weight:700; }
+
   .sub-panel { display:none; margin-top:10px; }
   .sub-panel.active { display:block; }
-
   .glass-card { background:var(--glass); border:1.5px solid var(--border); border-radius:20px; padding:16px; margin:12px 14px; box-shadow:var(--shadow); }
   .rewards-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px 14px; }
   .reward-card { background:var(--glass-strong); border:1.5px solid var(--border); border-radius:20px; padding:12px; box-shadow:var(--shadow); text-align:center; }
@@ -106,7 +122,6 @@
   .nav-item { background:none; border:none; color:#475569; font-size:11px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:2px; flex:1; padding:6px 4px; border-radius:18px; cursor:pointer; }
   .nav-item span { font-size:20px; }
   .nav-item.active { background:linear-gradient(180deg,#3b82f6,var(--blue-dark)); color:#fff; }
-
   .arena-dock { display:none; background:#141821; border:1.5px solid #2b3446; border-radius:999px; padding:6px; align-items:center; gap:6px; box-shadow:0 14px 30px rgba(0,0,0,0.5); }
   .arena-dock.active { display:flex; }
   .dock-home { width:52px; height:52px; border-radius:50%; border:none; background:#1f2635; color:#fff; font-size:20px; cursor:pointer; flex-shrink:0; }
@@ -157,21 +172,22 @@
     <div class="arena-box">
       <div class="arena-head"><div>Total <span style="color:#fbbf24;" id="arena-pot">150,000</span> 🪙</div><div class="live-pill">● LIVE</div></div>
       <div id="sub-balls" class="sub-panel active">
-        <div class="arena-stage">
-          <div class="arena-player" style="left:60%;top:32%;"><div class="arena-avatar" style="background:#334155;">🤠</div><div class="arena-tag">REX</div></div>
-          <div class="arena-player" style="left:28%;top:62%;"><div class="arena-avatar" style="background:#0369a1;">🎣</div><div class="arena-tag">LAKE</div></div>
-          <div class="arena-player" style="left:67%;top:57%;"><div class="arena-avatar" style="background:#3f3f46;border-color:#fbbf24;"><span class="arena-crown">👑</span>🧑🏽‍💻</div><div class="arena-tag" id="leader-tag">HOSSEIN</div></div>
-          <div class="arena-pointer" id="arena-pointer"></div>
+        <div class="arena-stage" id="arena-stage">
+          <div class="arena-ring-wrap" id="arena-ring"><div class="arena-ring-dot"></div></div>
+          <div id="arena-pins"></div>
         </div>
         <div class="arena-meta-row"><div style="font-size:20px;font-weight:900;">Players · <span id="arena-players">3</span></div><div style="font-size:12px;color:#94a3b8;font-weight:700;">Game #82558</div></div>
       </div>
       <div id="sub-rolls" class="sub-panel"><div class="crash-display" id="roll-result" style="color:#fbbf24;">🎲</div><button class="btn" style="width:100%;" onclick="playRoll()">Roll Dice</button></div>
       <div id="sub-crash" class="sub-panel"><div class="crash-display" id="crash-mult">1.00x</div><button class="btn btn-green" style="width:100%;" id="crash-btn" onclick="toggleCrash()">Start Crash</button></div>
       <div id="sub-solo" class="sub-panel"><div class="crash-display" id="solo-msg">🚀 Solo Drop</div><button class="btn" style="width:100%;" onclick="playSolo()">Open Solo Chest</button></div>
-      <div class="arena-sub-pills">
-        <button class="dark-pill" type="button" onclick="showToast('Effects ON')">✨ Effects</button>
-        <button class="dark-pill active" id="tier-low" type="button" onclick="setTier('low')">≤50k</button>
-        <button class="dark-pill" id="tier-high" type="button" onclick="setTier('high')">50k+</button>
+
+      <div class="arena-filter-bar">
+        <button class="dark-pill" type="button" id="fx-btn" onclick="toggleEffects()">✨ Effects</button>
+        <div class="tier-pair">
+          <button class="dark-pill active" id="tier-low" type="button" onclick="setTier('low')">≤50k</button>
+          <button class="dark-pill" id="tier-high" type="button" onclick="setTier('high')">50k+</button>
+        </div>
       </div>
       <div class="chips-row">
         <button class="chip-btn selected" onclick="pickChip(this,1000)">1k 🪙</button>
@@ -180,6 +196,11 @@
         <button class="chip-btn" onclick="pickChip(this,'all')">All in</button>
       </div>
       <button class="btn btn-green" style="width:100%;" type="button" onclick="joinArena()">Join Arena (<span id="selected-bet-lbl">1,000</span> 🪙)</button>
+
+      <div class="players-flow">
+        <div class="players-flow-title"><span>Scroll Players Bets</span><span id="winner-banner" style="color:#fbbf24;">1% Area = Win</span></div>
+        <div id="players-list"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -210,23 +231,62 @@
   const ITEMS = [{ id:'w1', name:'Holiday Wreath', icon:'🎄', price:15000 }, { id:'p1', name:'iPhone 16 Pro', icon:'📱', price:50000 }, { id:'a1', name:'AirPods Max', icon:'🎧', price:25000 }, { id:'c1', name:'PS5 Controller', icon:'🎮', price:30000 }];
   const TASKS = [{ id:'t1', title:'Follow on Instagram', reward:300, url:'https://instagram.com/official_raviraaz' }, { id:'t2', title:'Subscribe on YouTube', reward:500, url:'https://youtube.com' }, { id:'t3', title:'Join Telegram Channel', reward:400, url:'https://t.me' }];
   const COST = { coin:500, star:7 };
-  let state = JSON.parse(localStorage.getItem('spacex_ui_v12')) || { coins:11450, stars:2340, owned:[], doneTasks:[], mode:'coin', reverseSlide:false, boosts:1, arenaPot:150000, arenaPlayers:3 };
-  let navHistory=['home'], trackX=0, speed=0.65, spinning=false, waitingClaim=false, wonItem=null, selectedChip=1000, ptrAngle=0, crRun=false, crTimer=null, crMult=1.0, crTarget=1.0, crBet=0;
+  const COLORS = ['#dc2626','#eab308','#2563eb','#16a34a','#9333ea','#f97316'];
 
-  function save() {
-    localStorage.setItem('spacex_ui_v12', JSON.stringify(state));
+  let state = JSON.parse(localStorage.getItem('spacex_ui_v13')) || {
+    coins:11450, stars:2340, owned:[], doneTasks:[], mode:'coin', reverseSlide:false, boosts:1, effects:true, tier:'low',
+    players:[
+      { name:'Player 1', avatar:'🤠', amount:60000, items:['🎄 Wreath','🪙 60k'], color:'#dc2626' },
+      { name:'Player 2', avatar:'🎣', amount:50000, items:['🎧 Max','🪙 50k'], color:'#eab308' },
+      { name:'Player 3', avatar:'🧑🏽‍💻', amount:40000, items:['🎮 PS5','🪙 40k'], color:'#2563eb' }
+    ]
+  };
+  let navHistory=['home'], trackX=0, speed=0.65, spinning=false, waitingClaim=false, wonItem=null, selectedChip=1000, ringAngle=0, winnerIdx=-1, crRun=false, crTimer=null, crMult=1.0, crTarget=1.0, crBet=0;
+
+  function totalPot(){ return state.players.reduce((s,p)=>s+p.amount,0) || 1; }
+  function renderArena(){
+    const pot = totalPot();
+    document.getElementById('arena-pot').textContent = pot.toLocaleString();
+    document.getElementById('arena-players').textContent = state.players.length;
+    let acc = 0, grad = [];
+    const sectors = state.players.map((p,i)=>{
+      const pct = Math.max(1, (p.amount/pot)*100);
+      const start = acc, end = Math.min(100, acc + pct);
+      acc = end;
+      grad.push(`${p.color} ${start.toFixed(1)}% ${end.toFixed(1)}%`);
+      return { ...p, i, start, end, pct };
+    });
+    document.getElementById('arena-stage').style.background = `conic-gradient(${grad.join(',')})`;
+    document.getElementById('arena-pins').innerHTML = sectors.map((s,idx)=>{
+      const midDeg = ((s.start + s.end)/2/100)*360;
+      const rad = (midDeg - 90)*Math.PI/180;
+      const x = 50 + Math.cos(rad)*28, y = 50 + Math.sin(rad)*28;
+      const win = idx === winnerIdx;
+      return `<div class="arena-player-pin" style="left:${x}%;top:${y}%;"><div class="arena-avatar ${win?'winner':''}">${win?'<span class="arena-crown">👑</span>':''}${s.avatar}</div><div class="arena-tag">${s.name}</div></div>`;
+    }).join('');
+    document.getElementById('players-list').innerHTML = sectors.map((s,idx)=>{
+      const win = idx === winnerIdx;
+      return `<div class="player-row ${win?'winner':''}"><div class="player-left"><span class="player-badge" style="background:${s.color};"></span><div style="min-width:0;"><div class="player-name">${s.name} ${win?'👑':''}</div><div class="player-items">${s.items.join(' • ')}</div></div></div><div class="player-right"><div class="player-amt">${s.amount.toLocaleString()} 🪙</div><div class="player-pct">${s.pct.toFixed(1)}% area</div></div></div>`;
+    }).join('');
+  }
+  function save(){
+    localStorage.setItem('spacex_ui_v13', JSON.stringify(state));
     coins.textContent=state.coins.toLocaleString(); stars.textContent=state.stars.toLocaleString();
     document.getElementById('boost-count').textContent=`${state.boosts} v`;
-    document.getElementById('arena-pot').textContent=state.arenaPot.toLocaleString(); document.getElementById('arena-players').textContent=state.arenaPlayers;
+    document.getElementById('fx-btn').classList.toggle('active', state.effects);
+    document.getElementById('tier-low').classList.toggle('active', state.tier==='low');
+    document.getElementById('tier-high').classList.toggle('active', state.tier==='high');
     const isStar=state.mode==='star';
     document.getElementById('unwrap-text').textContent=waitingClaim?'Claim Above':(spinning?'Unwrapping...':`Unwrap for ${COST[state.mode]}`);
     const ico=document.getElementById('unwrap-ico'); ico.textContent=isStar?'★':'🪙'; ico.style.background=isStar?'#fef08a':'radial-gradient(circle at 30% 30%,#fef08a,#eab308)';
     document.getElementById('unwrap-btn').disabled=spinning||waitingClaim;
     document.getElementById('side-coin').classList.toggle('on-coin',!isStar); document.getElementById('side-star').classList.toggle('on-star',isStar);
-    syncBetLabel(); renderOwned();
+    syncBetLabel(); renderOwned(); renderArena();
   }
   function setMode(m){if(!spinning){state.mode=m;save();}} function toggleMode(){setMode(state.mode==='coin'?'star':'coin');}
   function toggleSlideDir(){state.reverseSlide=!state.reverseSlide;save();}
+  function toggleEffects(){state.effects=!state.effects;save();showToast(state.effects?'Effects ON':'Effects OFF');}
+  function setTier(t){state.tier=t;save();showToast(t==='low'?'≤50k Arena':'50k+ Arena');}
   function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2000);}
   function toggleMenu(e){e.stopPropagation();document.getElementById('menu-popover').classList.toggle('open');} function closeMenu(){document.getElementById('menu-popover').classList.remove('open');}
   document.addEventListener('click',closeMenu);
@@ -235,11 +295,11 @@
     document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
     document.getElementById('page-'+p).classList.add('active');
     document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===p));
-    const isGame = p === 'game';
-    document.body.classList.toggle('arena-mode', isGame);
-    document.getElementById('main-nav').classList.toggle('hidden', isGame);
-    document.getElementById('arena-dock').classList.toggle('active', isGame);
-    document.getElementById('top-title').textContent = isGame ? 'ARENA 🏟️' : 'SPACEX 🚀';
+    const isGame=p==='game';
+    document.body.classList.toggle('arena-mode',isGame);
+    document.getElementById('main-nav').classList.toggle('hidden',isGame);
+    document.getElementById('arena-dock').classList.toggle('active',isGame);
+    document.getElementById('top-title').textContent=isGame?'ARENA 🏟️':'SPACEX 🚀';
     if(pushHist&&navHistory[navHistory.length-1]!==p)navHistory.push(p);
   }
   function handleBack(){if(navHistory.length>1){navHistory.pop();switchPage(navHistory[navHistory.length-1],false);}}
@@ -267,12 +327,30 @@
   function getBetAmount(){return selectedChip==='all'?state.coins:selectedChip;}
   function syncBetLabel(){document.getElementById('selected-bet-lbl').textContent=getBetAmount().toLocaleString();}
   function pickChip(btn,val){selectedChip=val;document.querySelectorAll('.chip-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');syncBetLabel();}
-  function setTier(t){document.getElementById('tier-low').classList.toggle('active',t==='low');document.getElementById('tier-high').classList.toggle('active',t==='high');showToast(t==='low'?'≤50k Arena':'50k+ Arena');}
   function joinArena(){
     const bet=getBetAmount();if(bet<=0||bet>state.coins)return showToast('Not enough coins!');
-    state.coins-=bet;state.arenaPot+=bet;state.arenaPlayers+=1;ptrAngle+=140+Math.floor(Math.random()*180);
-    document.getElementById('arena-pointer').style.transform=`rotate(${ptrAngle}deg)`;
-    setTimeout(()=>{if(Math.random()<0.45){const pay=Math.min(state.arenaPot,bet*2);state.coins+=pay;state.arenaPot=Math.max(50000,state.arenaPot-pay);document.getElementById('leader-tag').textContent='YOU 👑';showToast(`Win +${pay.toLocaleString()}!`);}else showToast('Entered Arena!');save();},550);save();
+    state.coins-=bet;
+    const idx = state.players.length;
+    const item = ITEMS[idx % ITEMS.length];
+    state.players.push({ name:`Player ${idx+1}`, avatar:'🚀', amount:bet, items:[`${item.icon} ${item.name}`,`🪙 ${bet.toLocaleString()}`], color:COLORS[idx % COLORS.length] });
+    const pot = totalPot();
+    let acc=0, ranges = state.players.map((p,i)=>{ const pct=(p.amount/pot)*100; const r={i,start:acc,end:acc+pct}; acc+=pct; return r; });
+    const spinDelta = 720 + Math.floor(Math.random()*360);
+    ringAngle += spinDelta;
+    const ring = document.getElementById('arena-ring');
+    ring.style.transition = state.effects ? 'transform 1.4s cubic-bezier(0.16,0.92,0.22,1)' : 'none';
+    ring.style.transform = `rotate(${ringAngle}deg)`;
+    const hitPct = ((ringAngle % 360) / 360) * 100;
+    const winRange = ranges.find(r=>hitPct>=r.start && hitPct<=r.end) || ranges[0];
+    winnerIdx = winRange.i;
+    setTimeout(()=>{
+      const w = state.players[winnerIdx];
+      document.getElementById('winner-banner').textContent = `Winner: ${w.name}`;
+      if(w.avatar==='🚀'){ state.coins += pot; showToast(`YOU WON ${pot.toLocaleString()} 🪙!`); }
+      else showToast(`${w.name} won (1%+ area)!`);
+      save();
+    }, state.effects ? 1420 : 120);
+    save();
   }
   function switchSubGame(sub){document.querySelectorAll('.sub-panel').forEach(p=>p.classList.remove('active'));document.getElementById('sub-'+sub).classList.add('active');['rolls','balls','crash','solo'].forEach(k=>document.getElementById('dock-'+k).classList.toggle('active',k===sub));}
   function toggleCrash(){
@@ -285,7 +363,7 @@
   function renderTasks(){document.getElementById('task-list').innerHTML=TASKS.map(t=>{const done=state.doneTasks.includes(t.id);return `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${t.title}</div><div class="muted">+${t.reward} coins</div></div><button class="btn btn-green" style="padding:7px 12px;" ${done?'disabled':''} onclick="completeTask('${t.id}',${t.reward},'${t.url}')">${done?'Done':'Claim'}</button></div>`;}).join('');}
   function completeTask(id,reward,url){if(state.doneTasks.includes(id))return;window.open(url,'_blank');state.doneTasks.push(id);state.coins+=reward;save();renderTasks();showToast('+'+reward);}
   function inviteFriend(){if(navigator.share)navigator.share({title:'SpaceX Mini App',url:location.href});else if(navigator.clipboard){navigator.clipboard.writeText(location.href);showToast('Link copied!');}}
-  function resetProgress(){localStorage.removeItem('spacex_ui_v12');state={coins:11450,stars:2340,owned:[],doneTasks:[],mode:'coin',reverseSlide:false,boosts:1,arenaPot:150000,arenaPlayers:3};waitingClaim=false;spinning=false;speed=0.65;clearStageHighlight();document.getElementById('claim-bar').classList.remove('show');save();renderTasks();showToast('Reset done');}
+  function resetProgress(){localStorage.removeItem('spacex_ui_v13');location.reload();}
   renderStageAndMarket();renderTasks();save();animateStage();
 </script>
 </body>
