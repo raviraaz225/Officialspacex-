@@ -86,8 +86,8 @@
 
   .arena-filter-bar { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
   .gift-coin-pill { display:flex; align-items:center; background:#1c2536; border:1px solid #2e3b52; border-radius:999px; padding:3px; gap:2px; }
-  .gift-coin-pill button { width:34px; height:34px; border-radius:50%; border:none; background:none; color:#cbd5e1; font-size:15px; cursor:pointer; }
-  .gift-coin-pill button.active { background:#2563eb; color:#fff; }
+  .gift-coin-pill button { width:36px; height:34px; border-radius:999px; border:none; background:none; color:#cbd5e1; font-size:15px; cursor:pointer; }
+  .gift-coin-pill button.active { background:#2563eb; color:#fff; box-shadow:0 0 12px rgba(37,99,235,0.55); }
   .fx-toggle-pill { display:flex; align-items:center; gap:6px; background:#1c2536; border:1px solid #2e3b52; border-radius:999px; padding:4px 8px 4px 11px; font-size:11px; font-weight:800; color:#e2e8f0; cursor:pointer; }
   .fx-badge { padding:3px 7px; border-radius:999px; font-size:10px; font-weight:900; background:#334155; color:#94a3b8; }
   .fx-toggle-pill.on .fx-badge { background:#22c55e; color:#052e16; }
@@ -106,20 +106,19 @@
   .gift-tray.show { display:block; }
   .gift-tray-head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; color:#cbd5e1; margin-bottom:8px; }
   .gift-chip-list { display:flex; gap:6px; flex-wrap:wrap; }
-  .gift-pick-btn { background:#1b2434; border:1px solid #334155; color:#fff; border-radius:999px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer; }
+  .gift-pick-btn { background:#1b2434; border:1px solid #2563eb; color:#fff; border-radius:999px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer; }
 
-  .players-flow { margin-top:8px; background:#0f131b; border:1px solid #263042; border-radius:18px; padding:10px; max-height:240px; overflow-y:auto; }
-  .players-flow-title { font-size:12px; font-weight:800; color:#94a3b8; margin-bottom:8px; display:flex; justify-content:space-between; }
-  .player-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:12px; background:#171d29; border:1px solid #263145; margin-bottom:7px; }
-  .player-row:last-child { margin-bottom:0; }
-  .player-row.winner { border-color:#fbbf24; background:#231f14; }
-  .player-left { display:flex; align-items:center; gap:9px; min-width:0; }
-  .player-badge { width:14px; height:14px; border-radius:50%; flex-shrink:0; }
-  .player-name { font-size:13px; font-weight:900; color:#fff; }
-  .player-items { font-size:11px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .player-right { text-align:right; flex-shrink:0; }
-  .player-amt { font-size:12px; font-weight:900; color:#fbbf24; }
-  .player-pct { font-size:10px; color:#94a3b8; font-weight:700; }
+  .gifts-flow { margin-top:8px; background:#0f131b; border:1px solid #263042; border-radius:18px; padding:10px; max-height:245px; overflow-y:auto; }
+  .gifts-flow-title { font-size:12px; font-weight:800; color:#94a3b8; margin-bottom:8px; display:flex; justify-content:space-between; }
+  .gift-entry-card { padding:10px; border-radius:13px; background:#171d29; border:1px solid #263145; margin-bottom:8px; }
+  .gift-entry-card:last-child { margin-bottom:0; }
+  .gift-entry-card.winner { border-color:#fbbf24; background:#231f14; }
+  .gift-entry-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .gift-entry-name { display:flex; align-items:center; gap:7px; font-size:13px; font-weight:900; color:#fff; }
+  .gift-dot { width:12px; height:12px; border-radius:50%; }
+  .gift-entry-meta { font-size:11px; font-weight:800; color:#fbbf24; }
+  .gift-shelf { display:flex; gap:6px; flex-wrap:wrap; }
+  .gift-pill-item { background:#0f131b; border:1px solid #2d3b52; color:#e2e8f0; border-radius:999px; padding:4px 9px; font-size:11px; font-weight:700; }
 
   .sub-panel { display:none; margin-top:10px; }
   .sub-panel.active { display:block; }
@@ -224,12 +223,12 @@
       </div>
 
       <div class="gift-tray" id="gift-tray">
-        <div class="gift-tray-head"><span>Profile Gifts (Tap to transfer & bet)</span><button type="button" class="gift-pick-btn" onclick="transferAllGifts()">Transfer All</button></div>
+        <div class="gift-tray-head"><span>Profile Gifts (Tap to transfer)</span><button type="button" class="gift-pick-btn" onclick="transferAllGifts()">Transfer All</button></div>
         <div class="gift-chip-list" id="gift-chip-list"></div>
       </div>
 
-      <div class="players-flow">
-        <div class="players-flow-title"><span>Scroll Players Bets</span><span id="winner-banner" style="color:#fbbf24;">Need 2+ for 10s</span></div>
+      <div class="gifts-flow">
+        <div class="gifts-flow-title"><span>Collected Gifts Area</span><span id="winner-banner" style="color:#fbbf24;">Need 2+ for 10s</span></div>
         <div id="players-list"></div>
       </div>
     </div>
@@ -274,15 +273,17 @@
     { id:'t3', title:'Join Telegram Channel', reward:400, url:'https://t.me' }
   ];
   const COST = { coin:500, star:7 };
-  const COLORS = ['#dc2626','#eab308','#2563eb','#16a34a','#9333ea','#f97316'];
+  const COLORS = ['#2563eb','#dc2626','#eab308','#16a34a','#9333ea','#f97316'];
   const DEFAULT_CHIPS = [1000, 5000, 25000, 'all'];
 
-  let state = JSON.parse(localStorage.getItem('spacex_ui_v15')) || {
+  let state = JSON.parse(localStorage.getItem('spacex_ui_v16')) || {
     coins:11450, stars:2340,
     owned:[{ id:'w1', name:'Holiday Wreath', icon:'🎄', price:15000 }, { id:'a1', name:'AirPods Max', icon:'🎧', price:25000 }],
     doneTasks:[], mode:'coin', arenaMode:'coin', reverseSlide:false, boosts:1, effects:true, tier:'low',
     chips:[1000, 5000, 25000, 'all'], selectedChipIdx:0,
-    players:[{ name:'Player 1', avatar:'🤠', amount:60000, items:['🎄 Wreath','🪙 60k'], color:'#dc2626' }]
+    players:[
+      { name:'Player 1', avatar:'🤠', amount:60000, gifts:['🎄 Holiday Wreath (15,000)','🎧 AirPods Max (25,000)','🪙 20,000'], color:'#2563eb' }
+    ]
   };
   let navHistory=['home'], trackX=0, speed=0.65, spinning=false, waitingClaim=false, wonItem=null, editChipMode=false, ringAngle=0, winnerIdx=-1, countdown=0, timerId=null, crRun=false, crTimer=null, crMult=1.0, crTarget=1.0, crBet=0;
 
@@ -291,85 +292,80 @@
   function totalPot(){ return state.players.reduce((s,p)=>s+p.amount,0) || 1; }
 
   function renderGiftTray(){
-    const tray = document.getElementById('gift-tray');
+    const tray=document.getElementById('gift-tray');
     tray.classList.toggle('show', state.arenaMode==='gift');
     document.getElementById('gift-chip-list').innerHTML = state.owned.length
       ? state.owned.map((g,i)=>`<button type="button" class="gift-pick-btn" onclick="transferSingleGift(${i})">${g.icon} ${g.name} (${g.price.toLocaleString()} 🪙)</button>`).join('')
       : '<span class="muted">Profile mein koi gift nahi bacha.</span>';
   }
   function transferSingleGift(idx){
-    const g = state.owned[idx]; if(!g) return;
+    const g=state.owned[idx]; if(!g) return;
     state.owned.splice(idx,1);
     pushPlayerBet(g.price, `${g.icon} ${g.name} (${g.price.toLocaleString()})`);
   }
   function transferAllGifts(){
     if(!state.owned.length) return showToast('No gifts in profile!');
-    const sum = state.owned.reduce((a,b)=>a+b.price,0);
-    const labels = state.owned.map(g=>`${g.icon} ${g.name}`);
-    state.owned = [];
-    pushPlayerBet(sum, labels.join(', '));
+    const sum=state.owned.reduce((a,b)=>a+b.price,0);
+    const labels=state.owned.map(g=>`${g.icon} ${g.name} (${g.price.toLocaleString()})`);
+    state.owned=[];
+    pushPlayerBet(sum, labels.join(' • '));
   }
 
-  function pushPlayerBet(amount, label){
+  function pushPlayerBet(amount, giftLabel){
     if(amount<=0) return showToast('Invalid amount!');
-    const idx = state.players.length;
-    const pNum = idx + 1;
-    const existingYou = state.players.find(p=>p.isYou);
+    const existingYou=state.players.find(p=>p.isYou);
     if(existingYou){
       existingYou.amount += amount;
-      existingYou.items.push(label);
+      existingYou.gifts.push(giftLabel);
     } else {
-      state.players.push({ name:`Player ${pNum}`, avatar:'🚀', amount, items:[label], color:COLORS[idx%COLORS.length], isYou:true });
+      const idx=state.players.length;
+      state.players.push({ name:`Player ${idx+1}`, avatar:'🚀', amount, gifts:[giftLabel], color:COLORS[idx%COLORS.length], isYou:true });
     }
     save();
     checkAutoTimer();
   }
 
   function checkAutoTimer(){
-    if(state.players.length >= 2 && !timerId && !spinning){
-      countdown = 10;
-      document.getElementById('winner-banner').textContent = `Timer: ${countdown}s`;
-      timerId = setInterval(()=>{
-        countdown -= 1;
-        document.getElementById('live-timer').textContent = `⏱ ${countdown}s`;
-        document.getElementById('winner-banner').textContent = `Timer: ${countdown}s`;
-        if(countdown <= 0){
-          clearInterval(timerId); timerId = null;
-          runAutoArenaSpin();
-        }
-      }, 1000);
+    if(state.players.length>=2 && !timerId && !spinning){
+      countdown=10;
+      document.getElementById('winner-banner').textContent=`Timer: ${countdown}s`;
+      timerId=setInterval(()=>{
+        countdown-=1;
+        document.getElementById('live-timer').textContent=`⏱ ${countdown}s`;
+        document.getElementById('winner-banner').textContent=`Timer: ${countdown}s`;
+        if(countdown<=0){ clearInterval(timerId); timerId=null; runAutoArenaSpin(); }
+      },1000);
     }
   }
 
   function runAutoArenaSpin(){
-    if(spinning || state.players.length < 2) return;
-    spinning = true;
-    document.getElementById('live-timer').textContent = '● LIVE';
+    if(spinning || state.players.length<2) return;
+    spinning=true;
+    document.getElementById('live-timer').textContent='● LIVE';
     document.getElementById('live-timer').classList.add('spinning');
-    const pot = totalPot(); let acc = 0;
-    const ranges = state.players.map((p,i)=>{ const pct=(p.amount/pot)*100; const r={i,start:acc,end:acc+pct}; acc+=pct; return r; });
+    const pot=totalPot(); let acc=0;
+    const ranges=state.players.map((p,i)=>{ const pct=(p.amount/pot)*100; const r={i,start:acc,end:acc+pct}; acc+=pct; return r; });
     ringAngle += 720 + Math.floor(Math.random()*360);
-    const ring = document.getElementById('arena-ring');
+    const ring=document.getElementById('arena-ring');
     ring.style.transition = state.effects ? 'transform 1.6s cubic-bezier(0.16,0.92,0.22,1)' : 'none';
     ring.style.transform = `rotate(${ringAngle}deg)`;
-    const hitPct = ((ringAngle%360)/360)*100;
-    winnerIdx = (ranges.find(r=>hitPct>=r.start&&hitPct<=r.end)||ranges[0]).i;
+    const hitPct=((ringAngle%360)/360)*100;
+    winnerIdx=(ranges.find(r=>hitPct>=r.start&&hitPct<=r.end)||ranges[0]).i;
     setTimeout(()=>{
-      const w = state.players[winnerIdx];
+      const w=state.players[winnerIdx];
       document.getElementById('live-timer').classList.remove('spinning');
-      document.getElementById('winner-banner').textContent = `Winner: ${w.name}`;
-      if(w.isYou){ state.coins += pot; showToast(`YOU WON ${pot.toLocaleString()} 🪙!`); }
+      document.getElementById('winner-banner').textContent=`Winner: ${w.name}`;
+      if(w.isYou){ state.coins+=pot; showToast(`YOU WON ${pot.toLocaleString()} 🪙!`); }
       else showToast(`${w.name} won ${pot.toLocaleString()} 🪙!`);
-      spinning = false;
-      save();
+      spinning=false; save();
     }, state.effects ? 1650 : 150);
   }
 
   function renderChips(){
     document.getElementById('pencil-btn').classList.toggle('editing', editChipMode);
     document.querySelectorAll('.chip-btn').forEach((btn,idx)=>{
-      const val = state.chips[idx];
-      btn.textContent = fmtChip(val);
+      const val=state.chips[idx];
+      btn.textContent=fmtChip(val);
       btn.classList.toggle('selected', idx===state.selectedChipIdx && !editChipMode);
       btn.classList.toggle('edit-target', editChipMode);
     });
@@ -377,44 +373,45 @@
   function toggleChipEdit(){ editChipMode=!editChipMode; renderChips(); showToast(editChipMode?'Tap chip to edit':'Edit OFF'); }
   function handleChipClick(idx){
     if(editChipMode){
-      const cur = state.chips[idx]==='all' ? 5000 : state.chips[idx];
-      const inp = prompt('Enter chip coins:', cur);
+      const cur=state.chips[idx]==='all' ? 5000 : state.chips[idx];
+      const inp=prompt('Enter chip coins:', cur);
       if(inp!==null){ const num=parseInt(inp.replace(/[^0-9]/g,''),10); if(num>=10){ state.chips[idx]=num; state.selectedChipIdx=idx; } }
       editChipMode=false; save(); return;
     }
-    state.selectedChipIdx = idx; save();
-    const bet = getBetAmount();
+    state.selectedChipIdx=idx; save();
+    const bet=getBetAmount();
     if(bet<=0 || bet>state.coins) return showToast('Not enough coins!');
-    state.coins -= bet;
+    state.coins-=bet;
     pushPlayerBet(bet, `🪙 ${bet.toLocaleString()}`);
   }
   function resetChips(){ state.chips=[...DEFAULT_CHIPS]; state.selectedChipIdx=0; editChipMode=false; save(); showToast('Chips reset'); }
 
   function renderArena(){
-    const pot = totalPot();
-    document.getElementById('arena-pot').textContent = pot.toLocaleString();
-    document.getElementById('arena-players').textContent = state.players.length;
+    const pot=totalPot();
+    document.getElementById('arena-pot').textContent=pot.toLocaleString();
+    document.getElementById('arena-players').textContent=state.players.length;
     let acc=0, grad=[];
-    const sectors = state.players.map((p,i)=>{
+    const sectors=state.players.map((p,i)=>{
       const pct=Math.max(1,(p.amount/pot)*100);
       const start=acc, end=Math.min(100,acc+pct); acc=end;
       grad.push(`${p.color} ${start.toFixed(1)}% ${end.toFixed(1)}%`);
       return { ...p, i, start, end, pct };
     });
-    document.getElementById('arena-stage').style.background = `conic-gradient(${grad.join(',')})`;
-    document.getElementById('arena-pins').innerHTML = sectors.map((s,idx)=>{
+    document.getElementById('arena-stage').style.background=`conic-gradient(${grad.join(',')})`;
+    document.getElementById('arena-pins').innerHTML=sectors.map((s,idx)=>{
       const midDeg=((s.start+s.end)/2/100)*360, rad=(midDeg-90)*Math.PI/180;
       const x=50+Math.cos(rad)*28, y=50+Math.sin(rad)*28, win=idx===winnerIdx;
       return `<div class="arena-player-pin" style="left:${x}%;top:${y}%;"><div class="arena-avatar ${win?'winner':''}">${win?'<span class="arena-crown">👑</span>':''}${s.avatar}</div><div class="arena-tag">${s.name}</div></div>`;
     }).join('');
-    document.getElementById('players-list').innerHTML = sectors.map((s,idx)=>{
+    document.getElementById('players-list').innerHTML=sectors.map((s,idx)=>{
       const win=idx===winnerIdx;
-      return `<div class="player-row ${win?'winner':''}"><div class="player-left"><span class="player-badge" style="background:${s.color};"></span><div style="min-width:0;"><div class="player-name">${s.name} ${win?'👑':''}</div><div class="player-items">${s.items.join(' • ')}</div></div></div><div class="player-right"><div class="player-amt">${s.amount.toLocaleString()} 🪙</div><div class="player-pct">${s.pct.toFixed(1)}% area</div></div></div>`;
+      const pills=s.gifts.map(g=>`<span class="gift-pill-item">${g}</span>`).join('');
+      return `<div class="gift-entry-card ${win?'winner':''}"><div class="gift-entry-top"><div class="gift-entry-name"><span class="gift-dot" style="background:${s.color};"></span>${s.name} ${win?'👑':''}</div><div class="gift-entry-meta">${s.amount.toLocaleString()} 🪙 • ${s.pct.toFixed(1)}%</div></div><div class="gift-shelf">${pills}</div></div>`;
     }).join('');
   }
 
   function save(){
-    localStorage.setItem('spacex_ui_v15', JSON.stringify(state));
+    localStorage.setItem('spacex_ui_v16', JSON.stringify(state));
     coins.textContent=state.coins.toLocaleString(); stars.textContent=state.stars.toLocaleString();
     document.getElementById('boost-count').textContent=`${state.boosts} v`;
     document.getElementById('fx-pill').classList.toggle('on',state.effects);
@@ -481,7 +478,7 @@
   function renderTasks(){document.getElementById('task-list').innerHTML=TASKS.map(t=>{const done=state.doneTasks.includes(t.id);return `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${t.title}</div><div class="muted">+${t.reward} coins</div></div><button class="btn btn-green" style="padding:7px 12px;" ${done?'disabled':''} onclick="completeTask('${t.id}',${t.reward},'${t.url}')">${done?'Done':'Claim'}</button></div>`;}).join('');}
   function completeTask(id,reward,url){if(state.doneTasks.includes(id))return;window.open(url,'_blank');state.doneTasks.push(id);state.coins+=reward;save();renderTasks();showToast('+'+reward);}
   function inviteFriend(){if(navigator.share)navigator.share({title:'SpaceX Mini App',url:location.href});else if(navigator.clipboard){navigator.clipboard.writeText(location.href);showToast('Link copied!');}}
-  function resetProgress(){localStorage.removeItem('spacex_ui_v15');location.reload();}
+  function resetProgress(){localStorage.removeItem('spacex_ui_v16');location.reload();}
   renderStageAndMarket();renderTasks();save();animateStage();
 </script>
 </body>
